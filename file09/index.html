@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>FILE 09 照合端末</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 古い洋館の「事件記録システム」。一枚の暗い書類机の上に、証拠カードを縦に積み、最後に解決のゲート。単一テーマ（夜の書斎）。 */
+:root {
+  --desk: #141210;       /* 背景：夜の書斎 */
+  --card: #f2ede2;       /* 証拠カード（紙） */
+  --ink: #1c1814;
+  --sub: #6d6458;
+  --rule: #cbbfa9;
+  --red: #a3242a;        /* 赤ペン */
+  --ok: #2f6b4a;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: #f5e7c2; font-family: var(--sans); font-size: 16px; line-height: 1.8; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 18px; padding-block: 36px 64px; }
+.sys { font-size: 12px; letter-spacing: .18em; color: #c9b88e; text-align: center; }
+h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(26px, 6vw, 40px); line-height: 1.4; text-align: center; margin: 10px 0 6px; text-wrap: balance; }
+h1 em { font-style: normal; color: #e8b0a8; }
+.lead { text-align: center; color: #d9cba6; font-size: 14px; margin: 0 0 26px; }
+.meter { display: flex; justify-content: center; gap: 6px; margin-bottom: 26px; }
+.meter i { width: 22px; height: 6px; background: #3b4f63; display: block; }
+.meter i.on { background: #a3242a; }
+.room, .gate { background: var(--card); color: var(--ink); border-radius: 6px; padding: 18px 20px 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); border: 1px solid #d8d2c6; }
+.room-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.room-h span { font-size: 12px; color: var(--sub); letter-spacing: .1em; }
+.room h2, .gate h2 { font-family: var(--serif); font-size: 22px; margin: 2px 0 10px; }
+.boxes { display: flex; gap: 6px; margin: 8px 0 12px; flex-wrap: wrap; }
+.box { width: 46px; height: 46px; border: 2px solid var(--ink); background: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 24px; font-weight: 700; position: relative; }
+.box.key::before { content: "★"; position: absolute; top: 1px; left: 3px; font-size: 10px; }
+form { display: flex; gap: 8px; }
+input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 4px; background: #fffdf8; color: var(--ink); }
+button { font: inherit; font-weight: 700; padding: 10px 16px; border: none; border-radius: 4px; background: var(--ink); color: var(--card); cursor: pointer; white-space: nowrap; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.msg { min-height: 1.6em; margin: 8px 0 0; font-size: 14px; }
+.msg.ok { color: var(--ok); font-weight: 700; }
+.msg.ng { color: var(--red); }
+.msg.odd { color: var(--red); font-family: var(--serif); font-weight: 700; }
+details { border-top: 1px solid var(--rule); padding: 6px 0; font-size: 14px; }
+summary { cursor: pointer; color: var(--sub); }
+.gate { border-top: 6px solid var(--red); }
+.note { color: var(--sub); font-size: 14px; }
+.story p { font-family: var(--serif); margin: 0 0 10px; }
+.ending { background: #0d0b09; color: #efe6d6; border: 1px solid #4a3f35; border-radius: 6px; padding: 24px 22px; margin-top: 18px; }
+.ending p { font-family: var(--serif); margin: 0 0 14px; }
+.ending .confess { color: var(--red); font-size: 26px; letter-spacing: .3em; text-align: center; font-weight: 800; }
+.ending .last { font-size: clamp(22px, 5vw, 30px); text-align: center; font-weight: 800; margin-top: 22px; }
+.ending .last em { font-style: normal; color: var(--red); }
+.ending .confess, .ending .last em { color: #e8b0a8; }
+footer { text-align: center; margin-top: 30px; font-size: 13px; color: #c9b88e; }
+.reset { background: transparent; color: #c9b88e; border: 1px solid #5b6d80; font-weight: 500; padding: 6px 12px; font-size: 13px; }
+</style>
+
+<div class="wrap">
+  <div class="sys">RECORDS DIVISION ／ FILE 09 照合端末</div>
+  <h1>FILE 09 ― <em>消された参加者</em></h1>
+  <p class="lead">資料の答えを照合します。答えはひらがなで（カタカナでも可）。</p>
+  <div class="meter" id="meter"></div>
+  <section class="gate" id="sign">
+    <h2>調査員の登録</h2>
+    <p class="note">参加同意書に署名したお名前を、ひらがなで入力してください。</p>
+    <form id="sign-form"><input type="text" id="sign-input" autocomplete="off" placeholder="お名前（ひらがな）" aria-label="お名前"><button type="submit">登録</button></form>
+    <p class="msg" id="sign-msg" role="status"></p>
+  </section>
+  <div id="rooms"></div>
+
+  <section class="gate" id="gate">
+    <h2>中間報告の記録</h2>
+    <p class="note">第1部・第2部・第3部の記録（各4文字）を、順につなげて入力。</p>
+    <form id="key-form"><input type="text" id="key-input" autocomplete="off" placeholder="12文字" aria-label="中間報告の記録"><button type="submit">照合する</button></form>
+    <p class="msg" id="key-msg" role="status"></p>
+    <div class="story" id="solved" hidden></div>
+  </section>
+
+  <section class="gate" id="final" hidden>
+    <h2>消された参加者</h2>
+    <p class="note">九番目の席にいたのは、だれか。名前を入力してください。</p>
+    <form id="final-form"><input type="text" id="final-input" autocomplete="off" placeholder="名前" aria-label="消された参加者の名前"><button type="submit">照合する</button></form>
+    <p class="msg" id="final-msg" role="status"></p>
+    <div id="final-hints"></div>
+  </section>
+
+  <div class="ending" id="ending" hidden></div>
+  <footer><button class="reset" id="reset" type="button">記録を消して最初から</button><p>© 謎解き製作所</p></footer>
+</div>
+
+<script>
+/* スマホのファイルアプリなど、暗号機能（crypto.subtle）が使えない開き方でも動くように、SHA-256 を自前で計算する */
+(function(){
+  function sha256(bytes){
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var l=bytes.length, n=((l+9+63)>>6)<<6, m=new Uint8Array(n); m.set(bytes); m[l]=0x80;
+    var bits=l*8; for(var i=0;i<8;i++){ m[n-1-i]=bits & 0xff; bits=Math.floor(bits/256); }
+    var w=new Array(64);
+    for(var o=0;o<n;o+=64){
+      for(var t=0;t<16;t++) w[t]=(m[o+t*4]<<24)|(m[o+t*4+1]<<16)|(m[o+t*4+2]<<8)|m[o+t*4+3];
+      for(t=16;t<64;t++){ var a=w[t-15], b=w[t-2];
+        var s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3), s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);
+        w[t]=(w[t-16]+s0+w[t-7]+s1)|0; }
+      var A=H[0],B=H[1],C=H[2],D=H[3],E=H[4],F=H[5],G=H[6],Hh=H[7];
+      for(t=0;t<64;t++){
+        var S1=((E>>>6)|(E<<26))^((E>>>11)|(E<<21))^((E>>>25)|(E<<7)), ch=(E&F)^(~E&G), t1=(Hh+S1+ch+K[t]+w[t])|0;
+        var S0=((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10)), mj=(A&B)^(A&C)^(B&C), t2=(S0+mj)|0;
+        Hh=G; G=F; F=E; E=(D+t1)|0; D=C; C=B; B=A; A=(t1+t2)|0; }
+      H[0]=(H[0]+A)|0; H[1]=(H[1]+B)|0; H[2]=(H[2]+C)|0; H[3]=(H[3]+D)|0; H[4]=(H[4]+E)|0; H[5]=(H[5]+F)|0; H[6]=(H[6]+G)|0; H[7]=(H[7]+Hh)|0;
+    }
+    var out=new Uint8Array(32); for(i=0;i<8;i++){ out[i*4]=H[i]>>>24; out[i*4+1]=(H[i]>>>16)&255; out[i*4+2]=(H[i]>>>8)&255; out[i*4+3]=H[i]&255; }
+    return out.buffer;
+  }
+  window.__sha256 = sha256;
+  window.__digest = function(alg, data){
+    var bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+    try {
+      if (window.crypto && window.crypto.subtle && window.isSecureContext !== false) {
+        return window.crypto.subtle.digest(alg, bytes).catch(function(){ return sha256(bytes); });
+      }
+    } catch (e) {}
+    return Promise.resolve(sha256(bytes));
+  };
+})();
+</script>
+<script>
+const C = {"key": "file09-v1", "salt": "file09-v1:", "rooms": [{"name": "資料① 招待状", "len": 8, "fake": "82d597d758317c610897c9218f84711785c9ed398ac9bea0fb7b03c963be2e42", "truth": "-", "hints": ["文面ではなく、文字そのものをよく見てほしい。", "一部の文字だけ、書体がちがう（ゴシック体）。", "書体のちがう文字を、上の行から順に読む。8文字。"], "star": 4}, {"name": "資料② 受付名簿", "len": 4, "fake": "8c575ae6348deae863aaefc028615dd06c92263fc549fda8e9bc27d26e01e04a", "truth": "-", "hints": ["黒塗りの数と、残った文字。関係者の名前（姓＋名）と照らし合わせると、どの行がだれか決まる。", "欄外の数字は「姓名を通して何文字目か」。", "4行目はたかみねあきら（6文字目＝き）。受付順に読む。"], "star": 1}, {"name": "資料③ 司会の進行表", "len": 5, "fake": "182d7f3b8eecf941837c2c40be256abd58efc7159fd4672b1592377cecccf251", "truth": "-", "hints": ["ロビーの時計は正確だろうか。写真と、その裏の書きこみを見よう。", "ロビーの時計は17分進んでいる。見本の19:20は本当は19:03で、3文字目＝つ。", "本当の時刻の「分の一の位」の数だけ、演目の文字を数える。"], "star": 1}, {"name": "資料④ 座席のメモ", "len": 8, "fake": "bff995f093c67bffc0505b6ada4863e0385fbb6ac1983258eab7290278985336", "truth": "-", "hints": ["1つずつの条件で、ありえない並びを消していこう。9番が空席なので、そのとなりは1番と8番。", "げんだは偶数で、まきの・うるしばより大きい番号。まきのは空席のとなり。", "1番から：まきの・よどがわ・なるせ・かんざき……。頭文字を読む。"], "star": 5}, {"name": "資料⑤ 録音の書き起こし", "len": 6, "fake": "007f74918dfa5eafe06728e0b22fe92ae5c3ec5e29e15740f62076d287ffb676", "truth": "-", "hints": ["概要ページの「印象メモ」に、8人の口ぐせが書いてある。", "8人はそれぞれ1回ずつ話している。だれの口ぐせもない発言が6つある。", "「えらばれたのは」は「えっと、」ではない。だれのものでもない発言の頭文字を読む。"], "star": 3}, {"name": "資料⑥ 食堂の入退室ログ", "len": 4, "fake": "89a88117b8b592a67e80576ea6d402fb31f9e17bf0c12ea7571d84756ccb7ef7", "truth": "-", "hints": ["カードの「入」「出」から、食堂の中の人数を自分で数えてみよう。", "途中から、センサーの人数がカードより1人多くなる。", "人数がずれている行の備考を読む。4文字。"], "star": 1}, {"name": "資料⑦ 四枚の写真", "len": 4, "fake": "ce4522418ff0b6b8d8657f66af2aa2ce64206f42f2e82e68ff77db38d4d13e92", "truth": "-", "hints": ["影は、明かりと人を結んだ線の先にできる。", "各写真に、どの人とも結べない影が1つだけある。", "その影の印を、写真1から順に読む。"], "star": 1}, {"name": "資料⑧ ナプキンのメモ", "len": 7, "fake": "c1c9c6ff80f79d90da6f20e1b5235cad929b7f4355bcbe19bd661d54fd00ac69", "truth": "-", "hints": ["2けたの数字が1文字。いちばん上の行の読み方がヒント。", "ポケベル暗号：十の位が行（あ行=1、か行=2…わ行=0）、一の位が段。", "22=き、14=え、41=た……"], "star": 3}, {"name": "資料⑨ 食堂についての報告", "len": 6, "fake": "dbec393b40f1fa72df9bc3f03d18e8964c44970754f50df61b3d6a3b46ee95d2", "truth": "-", "hints": ["二つの文章を、一文ずつ見比べよう。", "第3版では、言葉が6つ削られている。", "削られた言葉の頭文字を、前から順に。「きっと」「みんなが」……"], "star": 1}, {"name": "資料⑩ 主人の金庫", "len": 5, "fake": "cce979910649073ce99f8aeaa840cb9bec21a990445d83eb64a87517fbd8ceb9", "truth": "-", "hints": ["●○の数から、使われている数字を絞りこもう。2つ目の試し（○3つ）と5つ目の試し（○3つ）に注目。", "使われている数字は 0・2・4・6・8。", "位置まで決めて、表で文字に。"], "star": 3}, {"name": "資料⑪ 古いケータイ", "len": 7, "fake": "8c6fe5ce7a53343f32819e3eefc2d513265ff38216b4f59e35fd766d84bd44d5", "truth": "-", "hints": ["昔の携帯電話の文字入力。同じキーを何回押したか。", "1を2回＝い、4を3回＝つ、0を1回＝わ。", "99＝り、55555＝の、888＝よ、999＝る。"], "star": 5}, {"name": "資料⑫ 最終報告書", "len": 6, "fake": "7cc5a60e2f77ca5e3888979954dcf6bd65156292f8d1d390e91ba12105f57c91", "truth": "-", "hints": ["欄外の書きこみ。この報告書は、どの紙に書かれている？", "招待状と同じ升目の便箋。黒塗りのマスと同じ位置のマスを、招待状で見る。", "上の行から順に読む。6文字。"], "star": 3}], "okMsg": "記録と一致。", "oddMsg": "", "keyFake": "c53c3e0c859fc0dd4340797ad5df8d572d606ffbbaf464b5ebb1083cbe78e7e2", "keyTrue": [], "accept": ["あなた", "わたし", "じぶん", "ぼく", "おれ", "わたくし"], "finalFake": ["d37a430e51e61609b931ba30b3a498092aba54fbeaf7b65f7ab2054c63ce7d00", "442152fafa973c83f1ae06354facdbff357ad71ffe5edbd1d7433a68fc6334c8", "636ecd03ab9558912e33dbacf1f0d882579c95f175e3502003b2247aa20507f2", "5e6a2d31736d3c4e670caed7a5e0c35600d4bb281ef009b7101894083eab7a76", "69882d5fee02991e9025f8bbb6ff6aaa3c0dd437c4ce212041006042542058f1", "b66e58d7c7ea6d15083f0c21cebd5263ebf90a50b28175cb8d832dfe65a4d091", "354a64ad92819cb27bcb019a78e57199b782b470318675f595c6f47c947a92e2", "e397a4c04b7c0518093bc63550040f61cc63dd1bc3c06adebfb79fd89bc45256", "7ebc3660af80cd50a2e0ff2ed82a3c973d36a12d2ba71a84e11499319d716402", "54f382eb7b3d70f4a69d0a879030c996358c8df541ced6a81b15bfd929254bcb", "534904a4a34631fc2f62505e7ef858956de9dcb81f8f7a27a3dde037551a504b", "d41b6330d1176470c70aedca0e4574b8987f46a3eb855a85a2cfd444b4522bc3", "197e777d5f15b4d437376296a824629bdf47232926b8ce330442bfb12268bceb", "2d3c4617e1dca980d573d2539f5fb724f8d4ccc975c32e0119863814fdb0f917", "a8abfddb69f007ae4258b9c3afcea0e22639c75fac8c1ea0e83ca6ff2ad91122", "f6bd082481c2c5bed435209d42fdff15847203c2d5f5678a3a53db5095190790", "248c54f1d27e6b60945015e456da57486a7e3a511d434d52f11c40358664aa88", "aac5010a8168f05385d2bcc416cac448eed8d392b36b694ab02a0f6f66b7b715"], "solvedStory": ["「きゅうばんの なふだを みよ」――九番の名札を見よ。", "この冊子の中で、No.9 と書かれた名札は、ひとつしかない。"], "finalHints": ["No.9 の名札は、冊子のどこにある？ いちばん最初のページを見よう。", "参加同意書の切り取り線の下。そこに書かれている名前は？", "答えは、あなたが最初に書いた名前。"], "earlyLine": "", "ending": ["照合の結果――「{NAME}」。記録と、一致しました。", "三年前、くろさぎ館の九番目の席に座っていたのは、{NAME}、あなただった。", "あなたの招待状だけは、記録に残されなかった。録音の声も、センサーの数字も、影も、ナプキンのメモも。すべて、あなたを指していた。", "そしてこの調査に参加すると決めたとき、あなたは自分の手で、その名前を九番の名札に書きこんだ。", "――だれかのこえ。にんずう。きみのなまえ。あなただけ。きろくをけせ。", "FILE 09 は閉じられる。ただひとつ、あなたの名前を残して。"], "confess": "九人目は、あなた", "ending2": ["― FILE 09 CLOSED ―"]};
+let S = {};
+try { S = JSON.parse(localStorage.getItem(C.key) || "{}") || {}; } catch (e) { S = {}; }
+const save = () => { try { localStorage.setItem(C.key, JSON.stringify(S)); } catch (e) {} };
+const norm = s => s.trim().replace(/[\s　・]/g, "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+async function sha(s) {
+  const b = await __digest("SHA-256", new TextEncoder().encode(C.salt + s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hintsHTML = hs => hs.map((h, i) => `<details><summary>ヒント${i + 1}を見る</summary><p>${esc(h)}</p></details>`).join("");
+
+function render() {
+  const si = document.getElementById("sign-input"), sm = document.getElementById("sign-msg");
+  if (S.name) { si.value = S.name; sm.className = "msg ok"; sm.textContent = `登録済み：${S.name}`; }
+  const wrap = document.getElementById("rooms");
+  wrap.innerHTML = "";
+  C.rooms.forEach((r, i) => {
+    const w = S["r" + i];
+    const el = document.createElement("section");
+    el.className = "room";
+    let bx = "";
+    for (let k = 0; k < r.len; k++) bx += `<div class="box${k === r.star ? " key" : ""}">${w ? esc(w.word[k]) : ""}</div>`;
+    el.innerHTML = `<div class="room-h"><span>資料 No.${i + 1}</span><span>${w ? "正解" : "未照合"}</span></div>
+      <h2>${esc(r.name)}</h2><div class="boxes">${bx}</div>
+      <form data-i="${i}"><input type="text" id="in${i}" autocomplete="off" placeholder="答え（${r.len}文字）" aria-label="資料${i + 1}の答え"><button type="submit">照合する</button></form>
+      <p class="msg ${w ? (w.kind === "fake" ? "ok" : "odd") : ""}" id="m${i}" role="status">${w ? esc(w.kind === "fake" ? C.okMsg : C.oddMsg) : ""}</p>
+      ${hintsHTML(r.hints)}`;
+    wrap.appendChild(el);
+  });
+  wrap.querySelectorAll("form").forEach(f => f.addEventListener("submit", onRoom));
+  document.getElementById("meter").innerHTML = C.rooms.map((_, i) => `<i class="${S["r" + i] ? "on" : ""}"></i>`).join("");
+  const solved = document.getElementById("solved");
+  solved.hidden = !S.key;
+  solved.innerHTML = C.solvedStory.map(p => `<p>${esc(p)}</p>`).join("");
+  document.getElementById("final").hidden = !S.key || S.end;
+  document.getElementById("final-hints").innerHTML = hintsHTML(C.finalHints);
+  const end = document.getElementById("ending");
+  end.hidden = !S.end;
+  if (S.end) {
+    end.innerHTML = (S.early ? `<p>${esc(C.earlyLine)}</p>` : "") + C.ending.map(p => `<p>${esc(p.replaceAll("{NAME}", S.name || "あなた"))}</p>`).join("") +
+      `<p class="confess">${esc(C.confess)}</p>` + C.ending2.map(p => `<p style="text-align:center">${esc(p)}</p>`).join("") +
+      `<p class="last">記録に残っているのは、<br><em>あなたの名前だけ。</em></p>`;
+  }
+}
+
+async function onRoom(e) {
+  e.preventDefault();
+  const i = Number(e.target.dataset.i), r = C.rooms[i];
+  const v = norm(document.getElementById("in" + i).value), m = document.getElementById("m" + i);
+  if (!v) { m.className = "msg ng"; m.textContent = "答えを入力してください。"; return; }
+  if (v.length !== r.len) { m.className = "msg ng"; m.textContent = `答えは${r.len}文字です。`; return; }
+  const h = await sha(v);
+  if (h === r.fake) { S["r" + i] = { word: v, kind: "fake" }; save(); render(); }
+  else if (h === r.truth) { S["r" + i] = { word: v, kind: "true" }; save(); render(); }
+  else { m.className = "msg ng"; m.textContent = "記録と一致しません。資料を見直してください。"; }
+}
+document.getElementById("key-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("key-input").value), m = document.getElementById("key-msg");
+  const h = await sha(v);
+  if (h === C.keyFake) { S.key = true; save(); m.className = "msg ok"; m.textContent = "照合完了。"; render(); }
+  else if (false) {}
+  else { m.className = "msg ng"; m.textContent = "記録と一致しません。★を集める順番を確かめてください。"; }
+});
+document.getElementById("final-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("final-input").value), m = document.getElementById("final-msg");
+  const h = await sha(v);
+  if ((S.name && (v === S.name || (v.length >= 2 && S.name.includes(v)))) || C.accept.includes(v)) { S.end = true; save(); render(); document.getElementById("ending").scrollIntoView({ behavior: "smooth" }); }
+  else if (C.finalFake.includes(h)) { m.className = "msg odd"; m.textContent = "その名前は、記録に残っている。消されたのは、記録にない名前だ。"; }
+  else { m.className = "msg ng"; m.textContent = "記録と一致しない。……九番の名札を、もう一度。"; }
+});
+document.getElementById("sign-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("sign-input").value), m = document.getElementById("sign-msg");
+  if (!v) { m.className = "msg ng"; m.textContent = "お名前を入力してください。"; return; }
+  S.name = v; save(); render();
+});
+document.getElementById("reset").addEventListener("click", () => { S = {}; save(); ["key-msg", "final-msg", "sign-msg"].forEach(id => document.getElementById(id).textContent = ""); render(); });
+render();
+</script>

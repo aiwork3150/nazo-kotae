@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>デジタル迷宮 レベル4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 崩れかけた端末の画面。区画（部屋）ごとのウィンドウを縦に積み、最後に脱出ゲート。夜のモニターの一枚の世界に固定（単一テーマ）。 */
+:root {
+  --void: #07111f;      /* 背景の闇 */
+  --win: #0d1d33;       /* ウィンドウ */
+  --field: #12284a;     /* 入力欄・ヒント */
+  --grid: #24476e;      /* 罫線 */
+  --text: #e6f3fb;      /* 本文 */
+  --mute: #9db6c9;      /* 補足 */
+  --cyan: #38d6f5;      /* アクセント */
+  --pink: #ff4f9a;      /* グリッチ */
+  --ok: #7ee2a8; --ng: #ff8f8f;
+  --pixel: "DotGothic16", "Zen Kaku Gothic New", sans-serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--void); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.8;
+  background-image: linear-gradient(rgba(56,214,245,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56,214,245,.05) 1px, transparent 1px);
+  background-size: 28px 28px; }
+.wrap { max-width: 720px; margin: 0 auto; padding-inline: 18px; padding-block: 40px 80px; display: grid; gap: 22px; }
+header { display: grid; gap: 10px; text-align: center; }
+.sys { font-family: var(--pixel); color: var(--cyan); letter-spacing: .12em; font-size: 14px; }
+h1 { font-family: var(--pixel); font-weight: 400; font-size: clamp(24px, 6.4vw, 38px); line-height: 1.35; margin: 0; text-wrap: balance;
+  text-shadow: -2px 0 var(--cyan), 2px 0 var(--pink); }
+.lv { justify-self: center; font-family: var(--pixel); background: var(--pink); color: #fff; padding: 2px 14px; border-radius: 99px; font-size: 15px; }
+.lead { color: var(--mute); margin: 0; }
+.meter { display: flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--pixel); color: var(--mute); font-size: 14px; }
+.bar { display: flex; gap: 4px; }
+.bar i { width: 18px; height: 10px; border: 1px solid var(--grid); }
+.bar i.on { background: var(--cyan); border-color: var(--cyan); }
+
+.room { background: var(--win); border: 1px solid var(--grid); display: grid; }
+.room.solved { border-color: var(--cyan); }
+.titlebar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 14px; background: var(--field);
+  font-family: var(--pixel); font-size: 14px; color: var(--mute); }
+.room.solved .titlebar .st { color: var(--ok); }
+.body { padding: 16px; display: grid; gap: 12px; }
+.room h2 { margin: 0; font-size: 22px; font-weight: 700; }
+.boxes { display: flex; gap: 5px; flex-wrap: wrap; }
+.box { width: 42px; height: 42px; border: 1.5px solid var(--grid); display: grid; place-items: center; font-family: var(--pixel); font-size: 22px; position: relative; }
+.box.key { border-color: var(--pink); }
+.box.key::before { content: ""; position: absolute; top: 3px; left: 3px; width: 7px; height: 7px; background: var(--pink); }
+.room.solved .box { color: var(--cyan); }
+form { display: flex; gap: 8px; flex-wrap: wrap; }
+input[type=text] { flex: 1 1 200px; min-width: 0; background: var(--field); color: var(--text); border: 1px solid var(--grid); padding: 10px 12px; font: inherit; font-size: 18px; }
+input[type=text]:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+button { background: var(--cyan); color: var(--void); border: 0; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+.msg { min-height: 1.8em; margin: 0; font-size: 14px; }
+.msg.ok { color: var(--ok); } .msg.ng { color: var(--ng); }
+details { background: var(--field); padding: 8px 12px; }
+summary { cursor: pointer; color: var(--mute); font-size: 14px; }
+details p { margin: 8px 0 4px; }
+.hints { display: grid; gap: 6px; }
+
+.gate { border: 2px solid var(--pink); background: linear-gradient(var(--win), var(--void)); padding: 26px 18px; display: grid; gap: 14px; text-align: center; }
+.gate h2 { font-family: var(--pixel); font-weight: 400; font-size: 28px; margin: 0; text-shadow: -2px 0 var(--cyan), 2px 0 var(--pink); }
+.gate .note { color: var(--mute); margin: 0; }
+.gate .boxes { justify-content: center; }
+.gate form { justify-content: center; }
+.ending { text-align: left; border-top: 1px solid var(--grid); padding-top: 16px; display: grid; gap: 10px; }
+.ending h3 { font-family: var(--pixel); font-weight: 400; color: var(--cyan); font-size: 26px; margin: 0; text-align: center; }
+.ending p { margin: 0; }
+footer { text-align: center; }
+.reset { background: transparent; color: var(--mute); border: 1px solid var(--grid); font-weight: 500; padding: 6px 12px; font-size: 13px; }
+.kids body, .kids { font-size: 18px; }
+</style>
+
+<div class="wrap" id="app">
+  <header>
+    <div class="sys">SYSTEM://LABYRINTH　ANSWER CHECK</div>
+    <h1 id="h1"></h1>
+    <div class="lv" id="lv"></div>
+    <p class="lead" id="lead"></p>
+    <div class="meter"><span id="count"></span><div class="bar" id="bar"></div></div>
+  </header>
+  <div id="rooms" style="display:grid;gap:18px"></div>
+  <section class="gate">
+    <h2 id="gate-title"></h2>
+    <p class="note" id="gate-note"></p>
+    <div class="boxes" id="collected"></div>
+    <form id="final-form">
+      <input type="text" id="final-input" autocomplete="off" aria-label="final answer">
+      <button type="submit" id="final-btn"></button>
+    </form>
+    <p class="msg" id="final-msg" role="status"></p>
+    <div class="hints" id="final-hints"></div>
+    <div id="twist" hidden>
+      <h2 id="twist-title" style="margin-top:28px"></h2>
+      <p class="note" id="twist-note"></p>
+      <form id="twist-form">
+        <input type="text" id="twist-input" autocomplete="off" aria-label="real answer">
+        <button type="submit" id="twist-btn"></button>
+      </form>
+      <p class="msg" id="twist-msg" role="status"></p>
+      <div class="hints" id="twist-hints"></div>
+    </div>
+    <div class="ending" id="ending" hidden></div>
+  </section>
+  <footer><button class="reset" id="reset" type="button"></button><p style="margin-top:18px;font-size:13px;opacity:.7">© 謎解き製作所</p></footer>
+</div>
+
+<script>
+/* スマホのファイルアプリなど、暗号機能（crypto.subtle）が使えない開き方でも動くように、SHA-256 を自前で計算する */
+(function(){
+  function sha256(bytes){
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var l=bytes.length, n=((l+9+63)>>6)<<6, m=new Uint8Array(n); m.set(bytes); m[l]=0x80;
+    var bits=l*8; for(var i=0;i<8;i++){ m[n-1-i]=bits & 0xff; bits=Math.floor(bits/256); }
+    var w=new Array(64);
+    for(var o=0;o<n;o+=64){
+      for(var t=0;t<16;t++) w[t]=(m[o+t*4]<<24)|(m[o+t*4+1]<<16)|(m[o+t*4+2]<<8)|m[o+t*4+3];
+      for(t=16;t<64;t++){ var a=w[t-15], b=w[t-2];
+        var s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3), s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);
+        w[t]=(w[t-16]+s0+w[t-7]+s1)|0; }
+      var A=H[0],B=H[1],C=H[2],D=H[3],E=H[4],F=H[5],G=H[6],Hh=H[7];
+      for(t=0;t<64;t++){
+        var S1=((E>>>6)|(E<<26))^((E>>>11)|(E<<21))^((E>>>25)|(E<<7)), ch=(E&F)^(~E&G), t1=(Hh+S1+ch+K[t]+w[t])|0;
+        var S0=((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10)), mj=(A&B)^(A&C)^(B&C), t2=(S0+mj)|0;
+        Hh=G; G=F; F=E; E=(D+t1)|0; D=C; C=B; B=A; A=(t1+t2)|0; }
+      H[0]=(H[0]+A)|0; H[1]=(H[1]+B)|0; H[2]=(H[2]+C)|0; H[3]=(H[3]+D)|0; H[4]=(H[4]+E)|0; H[5]=(H[5]+F)|0; H[6]=(H[6]+G)|0; H[7]=(H[7]+Hh)|0;
+    }
+    var out=new Uint8Array(32); for(i=0;i<8;i++){ out[i*4]=H[i]>>>24; out[i*4+1]=(H[i]>>>16)&255; out[i*4+2]=(H[i]>>>8)&255; out[i*4+3]=H[i]&255; }
+    return out.buffer;
+  }
+  window.__sha256 = sha256;
+  window.__digest = function(alg, data){
+    var bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+    try {
+      if (window.crypto && window.crypto.subtle && window.isSecureContext !== false) {
+        return window.crypto.subtle.digest(alg, bytes).catch(function(){ return sha256(bytes); });
+      }
+    } catch (e) {}
+    return Promise.resolve(sha256(bytes));
+  };
+})();
+</script>
+<script>
+const C = Object.assign({"title": "【絶体絶命】崩壊するデジタル迷宮からの生還", "levelLabel": "レベル4　上級者用", "key": "digital-labyrinth-l4-v2", "salt": "digital-l4:", "rooms": [{"name": "ログの区画", "len": 3, "key": -1, "hash": "5b845c485e308687d4b323ee67828415fa570fea782c919c247d3d942249380c", "hints": ["付箋の言葉に注目。ERROR以外は無視していい。", "ERRORの行だけを、時刻の早い順に並べよう。", "並べた1文字目を読むと、トラブルの原因になった機械の名前。"]}, {"name": "点滅の区画", "len": 4, "key": -1, "hash": "64f4c2fe91545c767f457e0c3c5b55b5a01c288583f29cf7701af6e01efed762", "hints": ["長い光と短い光。これは有名な信号。", "MEMOの地名と見比べて、アルファベットごとの信号を見つけよう。", "今の点滅は A・N・G・O・U。ローマ字で読むと？"]}, {"name": "格子の区画", "len": 3, "key": -1, "hash": "4b78fa2ace2ad7a0a1c7a9ce081f203e43cca61cdda0d44eda56ebb371e539b7", "hints": ["6種類の文字のナンプレ。使う文字はページに書いてある。", "太線の区切りは 2行×3列。", "①②③のマスの文字を順に読む。"]}, {"name": "空白の区画", "len": 7, "key": -1, "hash": "b5454944b936fa0af9ece77d0af83344947b392cca6778b9f356044633573fb4", "hints": ["この区画のページそのものには、答えがない。", "物語のページから第6区画まで、ページの右下を見よう。", "ノイズの中の文字を、ページ順に7つ集める。"]}, {"name": "レイヤーの区画", "len": 6, "key": -1, "hash": "f2061fb98aca37e4bd5c49cc2101b90e92449787b7305124e8e164c1ac6ced6a", "hints": ["レイヤーは、文字の表の上に重ねるもの。黒いマスは文字をかくす。", "2枚とも重ねたとき、どちらも白いマスだけが見える。", "見えた6文字を、左上から右へ、上の行から読む。"]}, {"name": "ロック画面の区画", "len": 6, "key": -1, "hash": "df3182b50dc2cdb20c45f4552006b1501691ef81b04dcfabd5341a8fad367abd", "hints": ["キーには文字が1つずつ。でも、矢印は上下左右に向いている。", "スマホの「フリック入力」。左＝い段、上＝う段、右＝え段、下＝お段。丸はタップ。", "6番の「゛」は、直前の文字に濁点をつける。"]}], "keyHash": "575b4a9d936783460aac33c0f89e4385106aae06ada0230d8ee4d7d0ada43153", "finalNote": "「どの区画も、自分の番号の場所に、鍵をひとつ隠している」", "finalHints": ["「自分の番号の場所」とは？", "第1区画は1文字目、第2区画は2文字目……", "最後の文字は、第6区画の6文字目「ら」。"], "finalHash": "6f3a48f9e7f761ee4435da25565e2da4c4dc95e6117816df2fc26f9c71248d9f", "twistLen": 6, "twistNote": "「ほんとのそらを、見上げよ」", "twistHints": ["「ほんと」を漢字にしてみよう。「本当」以外の読み方は？", "「本と」の「空」。本の上側の端を、製本では「天」と呼ぶ。各区画のページのいちばん上の帯を見よう。", "文字の横に高度がある。空を「見上げる」なら、低いほうから高いほうへ。"], "ending": ["「そとはよあけ」。入力した瞬間、迷宮の天井がほどけ、白みはじめた空が広がった。", "画面の向こうから、設計者の声。「本の天を見上げたのは、君が初めてだ」", "― 生還成功。迷宮の外は、夜明けだった ―"], "order": [0, 1, 2, 3, 4, 5], "pick": [0, 1, 2, 3, 4, 5], "live": false}, { labels: {
+  lead: "冊子の謎が解けたら、ここで答えを確かめよう。答えはひらがなで入力。",
+  gate: "脱出ゲート", finalPlaceholder: "キーワード", finalButton: "ゲートを開く",
+  twistTitle: "最後の扉", twistPlaceholder: n => `本当の答え（${n}文字）`, twistButton: "扉を開く",
+  twistOk: "扉が開いた――", twistNg: "扉は動かない。冊子の「最後の扉」のページを見直そう。", reset: "記録を消して最初から",
+  hint: i => `ヒント${i}を見る`, clear: "生還成功", room: i => `第${i}区画`, solved: "解除済み", open: "ロック中",
+  placeholder: n => `答え（${n}文字）`, check: "答え合わせ", count: (n, t) => `${n} / ${t} 区画`,
+  empty: "答えを入力してください。", length: n => `答えは${n}文字です。`, wrong: "エラー：答えがちがうようだ。ヒントを見てもう一度。",
+  finalOk: "キーワード一致。ゲートが開いた……だが、その先にもう一枚の扉がある。", finalNg: "アクセス拒否。もう一度確かめよう。"
+} });
+const L = C.labels;
+let solved = {};
+try { solved = JSON.parse(localStorage.getItem(C.key) || "{}") || {}; } catch (e) { solved = {}; }
+const save = () => { try { localStorage.setItem(C.key, JSON.stringify(solved)); } catch (e) {} };
+const normalize = s => s.trim().replace(/[\s　・]/g, "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+async function sha(s) {
+  const buf = await __digest("SHA-256", new TextEncoder().encode(C.salt + s));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+document.getElementById("h1").textContent = C.title;
+document.getElementById("lv").textContent = C.levelLabel;
+document.getElementById("lead").textContent = L.lead;
+document.getElementById("gate-title").textContent = L.gate;
+document.getElementById("gate-note").textContent = C.finalNote;
+document.getElementById("final-input").placeholder = L.finalPlaceholder;
+document.getElementById("final-btn").textContent = L.finalButton;
+document.getElementById("reset").textContent = L.reset;
+document.getElementById("final-hints").innerHTML = C.finalHints.map((h, i) =>
+  `<details><summary>${esc(L.hint(i + 1))}</summary><p>${esc(h)}</p></details>`).join("");
+document.getElementById("twist-title").textContent = L.twistTitle;
+document.getElementById("twist-note").textContent = C.twistNote;
+document.getElementById("twist-input").placeholder = L.twistPlaceholder(C.twistLen);
+document.getElementById("twist-btn").textContent = L.twistButton;
+document.getElementById("twist-hints").innerHTML = C.twistHints.map((h, i) =>
+  `<details><summary>${esc(L.hint(i + 1))}</summary><p>${esc(h)}</p></details>`).join("");
+document.getElementById("ending").innerHTML = `<h3>${esc(L.clear)}</h3>` + C.ending.map(p => `<p>${esc(p)}</p>`).join("");
+
+function render() {
+  const wrap = document.getElementById("rooms");
+  wrap.innerHTML = "";
+  C.rooms.forEach((r, idx) => {
+    const word = solved[idx + 1];
+    const el = document.createElement("section");
+    el.className = "room" + (word ? " solved" : "");
+    let boxes = "";
+    for (let i = 0; i < r.len; i++) boxes += `<div class="box${i === r.key ? " key" : ""}">${word ? esc(word[i]) : ""}</div>`;
+    el.innerHTML = `
+      <div class="titlebar"><span>${esc(L.room(idx + 1))}</span><span class="st">${word ? L.solved : L.open}</span></div>
+      <div class="body"><h2>${esc(r.name)}</h2><div class="boxes">${boxes}</div>
+      ${word ? "" : `<form data-i="${idx + 1}"><input type="text" id="in-${idx + 1}" autocomplete="off" placeholder="${esc(L.placeholder(r.len))}" aria-label="${esc(L.room(idx + 1))}">
+        <button type="submit">${esc(L.check)}</button></form><p class="msg" id="msg-${idx + 1}" role="status"></p>
+        <div class="hints">${r.hints.map((h, i) => `<details><summary>${esc(L.hint(i + 1))}</summary><p>${esc(h)}</p></details>`).join("")}</div>`}
+      </div>`;
+    wrap.appendChild(el);
+  });
+  wrap.querySelectorAll("form").forEach(f => f.addEventListener("submit", onRoom));
+  const n = C.rooms.filter((_, i) => solved[i + 1]).length;
+  document.getElementById("count").textContent = L.count(n, C.rooms.length);
+  document.getElementById("bar").innerHTML = C.rooms.map((_, i) => `<i class="${solved[i + 1] ? "on" : ""}"></i>`).join("");
+  // C.order：最後の答えの文字の並び順（区画番号）。C.live：解くたびに表示するか（おこさまよう）、最後に表示するか
+  document.getElementById("collected").innerHTML = C.order.map(i => {
+    const w = solved[i + 1], show = C.live || solved.key;
+    const ch = w && show ? w[C.pick[i]] : "";
+    return `<div class="box">${ch ? esc(ch) : ""}</div>`;
+  }).join("");
+  document.getElementById("twist").hidden = !solved.key;
+  document.getElementById("ending").hidden = !solved.final;
+}
+
+async function onRoom(e) {
+  e.preventDefault();
+  const i = Number(e.target.dataset.i), r = C.rooms[i - 1];
+  const v = normalize(document.getElementById("in-" + i).value);
+  const msg = document.getElementById("msg-" + i);
+  if (!v) { msg.className = "msg ng"; msg.textContent = L.empty; return; }
+  if (v.length !== r.len) { msg.className = "msg ng"; msg.textContent = L.length(r.len); return; }
+  if (await sha(v) === r.hash) { solved[i] = v; save(); render(); }
+  else { msg.className = "msg ng"; msg.textContent = L.wrong; }
+}
+document.getElementById("final-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = normalize(document.getElementById("final-input").value);
+  const msg = document.getElementById("final-msg");
+  if (await sha(v) === C.keyHash) {
+    solved.key = true; save(); msg.className = "msg ok"; msg.textContent = L.finalOk; render();
+    document.getElementById("twist").scrollIntoView({ behavior: "smooth", block: "start" });
+  } else { msg.className = "msg ng"; msg.textContent = L.finalNg; }
+});
+document.getElementById("twist-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = normalize(document.getElementById("twist-input").value);
+  const msg = document.getElementById("twist-msg");
+  if (await sha(v) === C.finalHash) {
+    solved.final = true; save(); msg.className = "msg ok"; msg.textContent = L.twistOk; render();
+    document.getElementById("ending").scrollIntoView({ behavior: "smooth", block: "start" });
+  } else { msg.className = "msg ng"; msg.textContent = L.twistNg; }
+});
+document.getElementById("reset").addEventListener("click", () => {
+  solved = {}; save(); document.getElementById("final-input").value = ""; document.getElementById("twist-input").value = ""; document.getElementById("twist-msg").textContent = ""; document.getElementById("final-msg").textContent = ""; render();
+});
+render();
+</script>

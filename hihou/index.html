@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>幻の秘宝 答え合わせ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 古い洋館の「事件記録システム」。一枚の暗い書類机の上に、証拠カードを縦に積み、最後に解決のゲート。単一テーマ（夜の書斎）。 */
+:root {
+  --desk: #1d2b3a;       /* 背景：夜の書斎 */
+  --card: #f7ecd2;       /* 証拠カード（紙） */
+  --ink: #1c1814;
+  --sub: #6d6458;
+  --rule: #cbbfa9;
+  --red: #b33a2b;        /* 赤ペン */
+  --ok: #2f6b4a;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: #f5e7c2; font-family: var(--sans); font-size: 16px; line-height: 1.8; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 18px; padding-block: 36px 64px; }
+.sys { font-size: 12px; letter-spacing: .18em; color: #c9b88e; text-align: center; }
+h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(26px, 6vw, 40px); line-height: 1.4; text-align: center; margin: 10px 0 6px; text-wrap: balance; }
+h1 em { font-style: normal; color: #e3b34f; }
+.lead { text-align: center; color: #d9cba6; font-size: 14px; margin: 0 0 26px; }
+.meter { display: flex; justify-content: center; gap: 6px; margin-bottom: 26px; }
+.meter i { width: 22px; height: 6px; background: #3b4f63; display: block; }
+.meter i.on { background: #c9962e; }
+.room, .gate { background: var(--card); color: var(--ink); border-radius: 6px; padding: 18px 20px 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); border: 1px solid #d8d2c6; }
+.room-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.room-h span { font-size: 12px; color: var(--sub); letter-spacing: .1em; }
+.room h2, .gate h2 { font-family: var(--serif); font-size: 22px; margin: 2px 0 10px; }
+.boxes { display: flex; gap: 6px; margin: 8px 0 12px; flex-wrap: wrap; }
+.box { width: 46px; height: 46px; border: 2px solid var(--ink); background: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 24px; font-weight: 700; position: relative; }
+.box.key::before { content: "★"; position: absolute; top: 1px; left: 3px; font-size: 10px; }
+form { display: flex; gap: 8px; }
+input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 4px; background: #fffdf8; color: var(--ink); }
+button { font: inherit; font-weight: 700; padding: 10px 16px; border: none; border-radius: 4px; background: var(--ink); color: var(--card); cursor: pointer; white-space: nowrap; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.msg { min-height: 1.6em; margin: 8px 0 0; font-size: 14px; }
+.msg.ok { color: var(--ok); font-weight: 700; }
+.msg.ng { color: var(--red); }
+.msg.odd { color: var(--red); font-family: var(--serif); font-weight: 700; }
+details { border-top: 1px solid var(--rule); padding: 6px 0; font-size: 14px; }
+summary { cursor: pointer; color: var(--sub); }
+.gate { border-top: 6px solid var(--red); }
+.note { color: var(--sub); font-size: 14px; }
+.story p { font-family: var(--serif); margin: 0 0 10px; }
+.ending { background: #0d0b09; color: #efe6d6; border: 1px solid #4a3f35; border-radius: 6px; padding: 24px 22px; margin-top: 18px; }
+.ending p { font-family: var(--serif); margin: 0 0 14px; }
+.ending .confess { color: var(--red); font-size: 26px; letter-spacing: .3em; text-align: center; font-weight: 800; }
+.ending .last { font-size: clamp(22px, 5vw, 30px); text-align: center; font-weight: 800; margin-top: 22px; }
+.ending .last em { font-style: normal; color: var(--red); }
+.ending .confess, .ending .last em { color: #e3b34f; }
+footer { text-align: center; margin-top: 30px; font-size: 13px; color: #c9b88e; }
+.reset { background: transparent; color: #c9b88e; border: 1px solid #5b6d80; font-weight: 500; padding: 6px 12px; font-size: 13px; }
+</style>
+
+<div class="wrap">
+  <div class="sys">GARCIA TREASURE LOG ／ 船長ガルシアの航海記録</div>
+  <h1>幻の秘宝と<em>最後の暗号</em></h1>
+  <p class="lead">暗号の答えを入力しよう。答えはひらがなで（カタカナでもOK）。</p>
+  <div class="meter" id="meter"></div>
+  <div id="rooms"></div>
+
+  <section class="gate" id="gate">
+    <h2>合言葉</h2>
+    <p class="note">6つの暗号の★の文字を、①から順に。</p>
+    <form id="key-form"><input type="text" id="key-input" autocomplete="off" placeholder="合言葉" aria-label="合言葉"><button type="submit">照合する</button></form>
+    <p class="msg" id="key-msg" role="status"></p>
+    <div class="story" id="solved" hidden></div>
+  </section>
+
+  <section class="gate" id="final" hidden>
+    <h2>最後の暗号</h2>
+    <p class="note">合言葉のとおりにして、秘宝のありかを見つけよう。</p>
+    <form id="final-form"><input type="text" id="final-input" autocomplete="off" placeholder="秘宝のありか" aria-label="秘宝のありか"><button type="submit">照合する</button></form>
+    <p class="msg" id="final-msg" role="status"></p>
+    <div id="final-hints"></div>
+  </section>
+
+  <div class="ending" id="ending" hidden></div>
+  <footer><button class="reset" id="reset" type="button">記録を消して最初から</button><p>© 謎解き製作所</p></footer>
+</div>
+
+<script>
+/* スマホのファイルアプリなど、暗号機能（crypto.subtle）が使えない開き方でも動くように、SHA-256 を自前で計算する */
+(function(){
+  function sha256(bytes){
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var l=bytes.length, n=((l+9+63)>>6)<<6, m=new Uint8Array(n); m.set(bytes); m[l]=0x80;
+    var bits=l*8; for(var i=0;i<8;i++){ m[n-1-i]=bits & 0xff; bits=Math.floor(bits/256); }
+    var w=new Array(64);
+    for(var o=0;o<n;o+=64){
+      for(var t=0;t<16;t++) w[t]=(m[o+t*4]<<24)|(m[o+t*4+1]<<16)|(m[o+t*4+2]<<8)|m[o+t*4+3];
+      for(t=16;t<64;t++){ var a=w[t-15], b=w[t-2];
+        var s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3), s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);
+        w[t]=(w[t-16]+s0+w[t-7]+s1)|0; }
+      var A=H[0],B=H[1],C=H[2],D=H[3],E=H[4],F=H[5],G=H[6],Hh=H[7];
+      for(t=0;t<64;t++){
+        var S1=((E>>>6)|(E<<26))^((E>>>11)|(E<<21))^((E>>>25)|(E<<7)), ch=(E&F)^(~E&G), t1=(Hh+S1+ch+K[t]+w[t])|0;
+        var S0=((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10)), mj=(A&B)^(A&C)^(B&C), t2=(S0+mj)|0;
+        Hh=G; G=F; F=E; E=(D+t1)|0; D=C; C=B; B=A; A=(t1+t2)|0; }
+      H[0]=(H[0]+A)|0; H[1]=(H[1]+B)|0; H[2]=(H[2]+C)|0; H[3]=(H[3]+D)|0; H[4]=(H[4]+E)|0; H[5]=(H[5]+F)|0; H[6]=(H[6]+G)|0; H[7]=(H[7]+Hh)|0;
+    }
+    var out=new Uint8Array(32); for(i=0;i<8;i++){ out[i*4]=H[i]>>>24; out[i*4+1]=(H[i]>>>16)&255; out[i*4+2]=(H[i]>>>8)&255; out[i*4+3]=H[i]&255; }
+    return out.buffer;
+  }
+  window.__sha256 = sha256;
+  window.__digest = function(alg, data){
+    var bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+    try {
+      if (window.crypto && window.crypto.subtle && window.isSecureContext !== false) {
+        return window.crypto.subtle.digest(alg, bytes).catch(function(){ return sha256(bytes); });
+      }
+    } catch (e) {}
+    return Promise.resolve(sha256(bytes));
+  };
+})();
+</script>
+<script>
+const C = {"key": "hihou-v1", "salt": "hihou-v1:", "rooms": [{"name": "暗号① 船長の航海日誌", "len": 5, "fake": "d9c1e5a61aeded879b2edc96399b661899a9e7bb083e26c36fbc11daeb608664", "truth": "-", "hints": ["日誌の「10歩」は、地図の1マス。", "井戸のマスから、南へ2マス進んだところが1文字目。", "止まった5つのマスを順に読む。「み」から始まる。"], "star": 1}, {"name": "暗号② 海賊旗の記号", "len": 4, "fake": "e7156e21aea2de0f1489f6920371022fc86579d5b9803970a9baf58704d46472", "truth": "-", "hints": ["記号が2つしかない列は、2文字の言葉。", "同じ記号が2回出てくる列は「すずめ」。゛は濁点の印。", "「かわ」と「みかん」には同じ記号（か）がある。旗は わ・き・み・ず。"], "star": 3}, {"name": "暗号③ 洞窟の迷路", "len": 5, "fake": "ee561b33b10b87d9158d32368dfd2a3cfaec735eb22c2ab90fd0031f62068d7c", "truth": "-", "hints": ["まずは、宝の部屋の側から、入口に向かって道をさかのぼってみると見つけやすい。", "行き止まりの道に落ちている文字は、よけいな文字。正しい道の文字は5つだけ。", "1文字目は「ひ」、最後の文字は「せ」。"], "star": 1}, {"name": "暗号④ 遺跡の石板", "len": 6, "fake": "c12669723d498bfaf04abbea04e176f6465784759306d2f2bf8a67695ac985f1", "truth": "-", "hints": ["石板の外側の辺には、模様がない。模様が2つある石板は四すみ。", "半分の模様どうしが、同じ形・同じ色になるようにつなぐ。", "上の段は た・き・の。下の段の左は う。"], "star": 0}, {"name": "暗号⑤ 宝箱のダイヤル", "len": 4, "fake": "beb808ec4966446646a390e39b850fccb684cee5aa0b5243c27b30cdbfc51a9c", "truth": "-", "hints": ["○○○の番号（4 7 3 9）に、答えの数字が3つ入っている。", "4 1 5 3 は○1つだけ。8 2 7 4 は●2つ・○1つ。", "番号は 7 2 9 4。表で文字にすると？"], "star": 2}, {"name": "暗号⑥ 七本の鍵", "len": 6, "fake": "50203937c55579a13e96e51497a6de202cd980494dd31a73da73c00ad4974970", "truth": "-", "hints": ["鍵のギザギザの高さを、左から順に鍵穴と見くらべよう。", "1本だけ、どの鍵穴にも合わない鍵がある。", "鍵穴1は「つ」、2は「き」。答えは6文字。"], "star": 3}], "okMsg": "正解！", "oddMsg": "", "keyFake": "56f4760cb1718abbeaa8496f962687865471e72c6be64412f0488ba5232db509", "keyTrue": ["e86e4ac85fea74cb2043cefb5eb9c5d3a1b2925af4f587c8c30eaef3c476c1f9", "5ddd315aae177f3603b077dc56814f51e348b1aa85436c7a3ae0bbaf5d9c5fac", "826ac77f052e632af0735b685a823cc38e1804b0a26b886eb5a12d96e791ce3e"], "finalFake": ["993ec402f4ecd3eec6aa2cc723bb2a999b1ae66e6e1747e31dca895f0c97021e", "d9ed6c4e8b05bc8c0f84a46054883df32885c7b920b8d4e81b6491cdcf445a88", "479cbe591aa7a68784785943c398649b54c0578f0529737337f0d80507048ac9", "3a71d9331d35d28c5c9fba40ba67302a9e96b1fa31a77fcffd149e490a20c91a"], "solvedStory": ["「ちず を たため」――船長の、最後の指示だ。", "冊子の「宝の地図」のページを開こう。"], "finalHints": ["地図のふちを、すみずみまで見てみよう。上と下に、同じ印がならんでいる。", "上下2つずつある「いかり」の印。左のいかりと右のいかりが、ぴったり重なるように折ってみよう（あいだは後ろへ折りこむ）。", "うまく折れると、島の海岸線がつながり、船長の言葉から「みえるいわの」が消える。残った言葉を読もう。"], "earlyLine": "合言葉を飛びこえて、いきなり秘宝のありかを当てるとは……おそろしい冒険者だ。", "ending": ["灯台の下をほると、さびた鉄の箱があらわれた。", "ふたを開けると、まばゆい金貨と、一通の手紙。", "「よくぞ、ここまで来た。どくろ岩は、宝をねらう悪い海賊をだますための目くらましだ。", "地図をたたむことを思いついたきみは、ただの宝さがしではない。本物の冒険者だ。", "この金貨より大事な宝を教えよう。それは、あきらめずに考えつづけた、きみ自身だ。」"], "confess": "船長 ガルシア", "ending2": ["― 冒険 完 ―"]};
+let S = {};
+try { S = JSON.parse(localStorage.getItem(C.key) || "{}") || {}; } catch (e) { S = {}; }
+const save = () => { try { localStorage.setItem(C.key, JSON.stringify(S)); } catch (e) {} };
+const norm = s => s.trim().replace(/[\s　・]/g, "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+async function sha(s) {
+  const b = await __digest("SHA-256", new TextEncoder().encode(C.salt + s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hintsHTML = hs => hs.map((h, i) => `<details><summary>ヒント${i + 1}を見る</summary><p>${esc(h)}</p></details>`).join("");
+
+function render() {
+  const wrap = document.getElementById("rooms");
+  wrap.innerHTML = "";
+  C.rooms.forEach((r, i) => {
+    const w = S["r" + i];
+    const el = document.createElement("section");
+    el.className = "room";
+    let bx = "";
+    for (let k = 0; k < r.len; k++) bx += `<div class="box${k === r.star ? " key" : ""}">${w ? esc(w.word[k]) : ""}</div>`;
+    el.innerHTML = `<div class="room-h"><span>CIPHER ${i + 1}</span><span>${w ? "正解" : "未照合"}</span></div>
+      <h2>${esc(r.name)}</h2><div class="boxes">${bx}</div>
+      <form data-i="${i}"><input type="text" id="in${i}" autocomplete="off" placeholder="答え（${r.len}文字）" aria-label="暗号${i + 1}の答え"><button type="submit">照合する</button></form>
+      <p class="msg ${w ? (w.kind === "fake" ? "ok" : "odd") : ""}" id="m${i}" role="status">${w ? esc(w.kind === "fake" ? C.okMsg : C.oddMsg) : ""}</p>
+      ${hintsHTML(r.hints)}`;
+    wrap.appendChild(el);
+  });
+  wrap.querySelectorAll("form").forEach(f => f.addEventListener("submit", onRoom));
+  document.getElementById("meter").innerHTML = C.rooms.map((_, i) => `<i class="${S["r" + i] ? "on" : ""}"></i>`).join("");
+  const solved = document.getElementById("solved");
+  solved.hidden = !S.key;
+  solved.innerHTML = C.solvedStory.map(p => `<p>${esc(p)}</p>`).join("");
+  document.getElementById("final").hidden = !S.key || S.end;
+  document.getElementById("final-hints").innerHTML = hintsHTML(C.finalHints);
+  const end = document.getElementById("ending");
+  end.hidden = !S.end;
+  if (S.end) {
+    end.innerHTML = (S.early ? `<p>${esc(C.earlyLine)}</p>` : "") + C.ending.map(p => `<p>${esc(p)}</p>`).join("") +
+      `<p class="confess">${esc(C.confess)}</p>` + C.ending2.map(p => `<p style="text-align:center">${esc(p)}</p>`).join("") +
+      `<p class="last">幻の秘宝は、<em>きみの手に。</em></p>`;
+  }
+}
+
+async function onRoom(e) {
+  e.preventDefault();
+  const i = Number(e.target.dataset.i), r = C.rooms[i];
+  const v = norm(document.getElementById("in" + i).value), m = document.getElementById("m" + i);
+  if (!v) { m.className = "msg ng"; m.textContent = "答えを入力してください。"; return; }
+  if (v.length !== r.len) { m.className = "msg ng"; m.textContent = `答えは${r.len}文字です。`; return; }
+  const h = await sha(v);
+  if (h === r.fake) { S["r" + i] = { word: v, kind: "fake" }; save(); render(); }
+  else if (h === r.truth) { S["r" + i] = { word: v, kind: "true" }; save(); render(); }
+  else { m.className = "msg ng"; m.textContent = "ちがうようです。もう一度見直してください。"; }
+}
+document.getElementById("key-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("key-input").value), m = document.getElementById("key-msg");
+  const h = await sha(v);
+  if (h === C.keyFake) { S.key = true; save(); m.className = "msg ok"; m.textContent = "正解！ 合言葉は「ちずをたため」。"; render(); }
+  else if (C.keyTrue.includes(h)) { S.key = true; S.end = true; S.early = true; save(); render(); document.getElementById("ending").scrollIntoView({ behavior: "smooth" }); }
+  else { m.className = "msg ng"; m.textContent = "ちがうようです。★の文字をもう一度集めよう。"; }
+});
+document.getElementById("final-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("final-input").value), m = document.getElementById("final-msg");
+  const h = await sha(v);
+  if (C.keyTrue.includes(h)) { S.end = true; save(); render(); document.getElementById("ending").scrollIntoView({ behavior: "smooth" }); }
+  else if (C.finalFake.includes(h)) { m.className = "msg odd"; m.textContent = "どくろ岩の下は、もうほった。出てきたのは暗号だけだ。"; }
+  else { m.className = "msg ng"; m.textContent = "そこではないようだ。合言葉をもう一度読もう。"; }
+});
+document.getElementById("reset").addEventListener("click", () => { S = {}; save(); ["key-msg", "final-msg"].forEach(id => document.getElementById(id).textContent = ""); render(); });
+render();
+</script>

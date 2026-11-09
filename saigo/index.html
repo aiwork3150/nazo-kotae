@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>最後の証言者 照合簿</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 夜空の時計塔。羊皮紙の調書カードを縦に積み、中間報告と最終報告のゲートへ。単一テーマ（紺・羊皮紙・金）。 */
+:root {
+  --desk: #121a3f;       /* 背景：夜空 */
+  --card: #f5e9cc;       /* 羊皮紙 */
+  --ink: #34241a;
+  --sub: #7a5f40;
+  --rule: #d4bd8e;
+  --red: #a02e24;        /* 赤ペン */
+  --gold: #c49240;
+  --ok: #2f6b4a;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at top, #24306a, var(--desk) 60%) fixed, var(--desk); color: #f5e7c2; font-family: var(--sans); font-size: 16px; line-height: 1.8; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 64px; }
+.sys { font-size: 12px; letter-spacing: .18em; color: #e9c27a; text-align: center; }
+h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(26px, 6vw, 40px); line-height: 1.4; text-align: center; margin: 10px 0 6px; text-wrap: balance; }
+h1 em { font-style: normal; color: #f2d48f; }
+.lead { text-align: center; color: #d9cba6; font-size: 14px; margin: 0 0 26px; }
+.meter { display: flex; justify-content: center; gap: 6px; margin-bottom: 26px; }
+.meter i { width: 22px; height: 6px; background: #3a447a; display: block; }
+.meter i.on { background: var(--gold); }
+.room, .gate { background: var(--card); color: var(--ink); border-radius: 6px; padding: 18px 20px 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); border: 2px solid var(--gold); }
+.room-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.room-h span { font-size: 12px; color: var(--sub); letter-spacing: .1em; }
+.room h2, .gate h2 { font-family: var(--serif); font-size: 22px; margin: 2px 0 10px; }
+.boxes { display: flex; gap: 6px; margin: 8px 0 12px; flex-wrap: wrap; }
+.box { width: 46px; height: 46px; border: 2px solid var(--ink); background: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 24px; font-weight: 700; position: relative; }
+.box.key::before { content: "★"; position: absolute; top: 1px; left: 3px; font-size: 10px; }
+form { display: flex; gap: 8px; }
+input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 4px; background: #fffdf8; color: var(--ink); }
+button { font: inherit; font-weight: 700; padding: 10px 16px; border: none; border-radius: 4px; background: var(--ink); color: var(--card); cursor: pointer; white-space: nowrap; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.msg { min-height: 1.6em; margin: 8px 0 0; font-size: 14px; }
+.msg.ok { color: var(--ok); font-weight: 700; }
+.msg.ng { color: var(--red); }
+.msg.odd { color: var(--red); font-family: var(--serif); font-weight: 700; }
+details { border-top: 1px solid var(--rule); padding: 6px 0; font-size: 14px; }
+summary { cursor: pointer; color: var(--sub); }
+.gate { border-top: 6px solid var(--gold); }
+.note { color: var(--sub); font-size: 14px; }
+.story p { font-family: var(--serif); margin: 0 0 10px; }
+.ending { background: #0c1230; color: #f3e8cf; border: 2px solid var(--gold); border-radius: 6px; padding: 24px 22px; margin-top: 18px; }
+.ending p { font-family: var(--serif); margin: 0 0 14px; }
+.ending .confess { color: var(--red); font-size: clamp(20px, 5.4vw, 26px); letter-spacing: .12em; text-align: center; font-weight: 800; }
+.ending .last { font-size: clamp(22px, 5vw, 30px); text-align: center; font-weight: 800; margin-top: 22px; }
+.ending .last em { font-style: normal; color: var(--red); }
+.ending .confess, .ending .last em { color: #f2d48f; }
+footer { text-align: center; margin-top: 30px; font-size: 13px; color: #e9c27a; }
+.reset { background: transparent; color: #c9b88e; border: 1px solid #6b74a8; font-weight: 500; padding: 6px 12px; font-size: 13px; }
+</style>
+
+<div class="wrap">
+  <div class="sys">謎解き製作所　時計塔事件　調書綴 ／ 照合簿</div>
+  <h1><em>最後の証言者</em></h1>
+  <p class="lead">資料の答えを照合します。答えはひらがなで（カタカナでも可）。</p>
+  <div class="meter" id="meter"></div>
+  <div id="rooms"></div>
+
+  <section class="gate" id="gate">
+    <h2>中間報告</h2>
+    <p class="note">九つの★の文字を、正しい順に並べて入力。</p>
+    <form id="key-form"><input type="text" id="key-input" autocomplete="off" placeholder="9文字" aria-label="中間報告"><button type="submit">照合する</button></form>
+    <p class="msg" id="key-msg" role="status"></p>
+    <div class="story" id="solved" hidden></div>
+  </section>
+
+  <section class="gate" id="final" hidden>
+    <h2>最終報告</h2>
+    <p class="note">最後の証言者――「始まりの鍵」を持ち出した人の名前を入力してください。</p>
+    <form id="final-form"><input type="text" id="final-input" autocomplete="off" placeholder="名前（ひらがな）" aria-label="最後の証言者の名前"><button type="submit">照合する</button></form>
+    <p class="msg" id="final-msg" role="status"></p>
+    <div id="final-hints"></div>
+  </section>
+
+  <div class="ending" id="ending" hidden></div>
+  <footer><button class="reset" id="reset" type="button">記録を消して最初から</button><p>© 謎解き製作所</p></footer>
+</div>
+
+<script>
+/* スマホのファイルアプリなど、暗号機能（crypto.subtle）が使えない開き方でも動くように、SHA-256 を自前で計算する */
+(function(){
+  function sha256(bytes){
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var l=bytes.length, n=((l+9+63)>>6)<<6, m=new Uint8Array(n); m.set(bytes); m[l]=0x80;
+    var bits=l*8; for(var i=0;i<8;i++){ m[n-1-i]=bits & 0xff; bits=Math.floor(bits/256); }
+    var w=new Array(64);
+    for(var o=0;o<n;o+=64){
+      for(var t=0;t<16;t++) w[t]=(m[o+t*4]<<24)|(m[o+t*4+1]<<16)|(m[o+t*4+2]<<8)|m[o+t*4+3];
+      for(t=16;t<64;t++){ var a=w[t-15], b=w[t-2];
+        var s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3), s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);
+        w[t]=(w[t-16]+s0+w[t-7]+s1)|0; }
+      var A=H[0],B=H[1],C=H[2],D=H[3],E=H[4],F=H[5],G=H[6],Hh=H[7];
+      for(t=0;t<64;t++){
+        var S1=((E>>>6)|(E<<26))^((E>>>11)|(E<<21))^((E>>>25)|(E<<7)), ch=(E&F)^(~E&G), t1=(Hh+S1+ch+K[t]+w[t])|0;
+        var S0=((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10)), mj=(A&B)^(A&C)^(B&C), t2=(S0+mj)|0;
+        Hh=G; G=F; F=E; E=(D+t1)|0; D=C; C=B; B=A; A=(t1+t2)|0; }
+      H[0]=(H[0]+A)|0; H[1]=(H[1]+B)|0; H[2]=(H[2]+C)|0; H[3]=(H[3]+D)|0; H[4]=(H[4]+E)|0; H[5]=(H[5]+F)|0; H[6]=(H[6]+G)|0; H[7]=(H[7]+Hh)|0;
+    }
+    var out=new Uint8Array(32); for(i=0;i<8;i++){ out[i*4]=H[i]>>>24; out[i*4+1]=(H[i]>>>16)&255; out[i*4+2]=(H[i]>>>8)&255; out[i*4+3]=H[i]&255; }
+    return out.buffer;
+  }
+  window.__sha256 = sha256;
+  window.__digest = function(alg, data){
+    var bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+    try {
+      if (window.crypto && window.crypto.subtle && window.isSecureContext !== false) {
+        return window.crypto.subtle.digest(alg, bytes).catch(function(){ return sha256(bytes); });
+      }
+    } catch (e) {}
+    return Promise.resolve(sha256(bytes));
+  };
+})();
+</script>
+<script>
+const C = {"key": "saigo2-v1", "salt": "saigo2-v1:", "rooms": [{"name": "資料1　インクの買い物メモ", "len": 3, "fake": "af67b393f60ab837f4ae51c85b3125ef5a3d493642eb0028ce664b0055680bde", "truth": "-", "hints": ["印のある品は、もう買えたもの。見るのは、印のない品だけ。", "数は「いくつ買うか」ではないとしたら？", "数の文字目を拾う。ふうとうの1文字目、のりの2文字目……"], "star": 1}, {"name": "資料2　インクの言葉の計算", "len": 4, "fake": "c5e3507ce3dc5d571c9402c294b386f9fe2fad36fe6658c6fc25f7f8de55fe0b", "truth": "-", "hints": ["ぬりつぶされた絵は、形でわかる。何の絵？", "1つ目は手にはめるもの、2つ目は座るもの、3つ目はジリリと鳴るもの。", "てぶくろ−ぶくろ＝て、いす−す＝い、でんわ−わ＝でん。"], "star": 2}, {"name": "資料3　ピースのくじ", "len": 5, "fake": "3bbb3e406892bacf12a3b9c5ceab2947ed2b08eb41d159377fa325a21bb10580", "truth": "-", "hints": ["上のことばを1つずつたどる。着いた番号は「何文字目」。", "あんどん→③なら「ど」。5つのことばから1文字ずつ取る。", "取った文字を、ピースたちがくじを引いた順（ピンク・みどり・あお・オレンジ・むらさき）にならべる。"], "star": 1}, {"name": "資料4　赤字で訂正された調書", "len": 4, "fake": "5dd1112a22400ccd240afad18e5dc0ffb1b1ea33f06eae6686cd2a8bcbb77703", "truth": "-", "hints": ["赤ペンで直されたのは、どんな文字？", "二重線で消された、もとの文字だけを見る。", "上の行から順に、消された文字を読む。"], "star": 1}, {"name": "資料5　ルナの練習板", "len": 4, "fake": "8e93edf1f42fd7166a2377adaec79ee73b9fff25bc0baab9f15b485fd96964c0", "truth": "-", "hints": ["彫り物は、鏡に映して確かめるもの。", "鏡文字をもどすと「まなよか」。これは二段に互い違いに置いたもの。", "上の段＝1・3文字目、下の段＝2・4文字目。"], "star": 1}, {"name": "資料6　時計塔の歯車だんす", "len": 5, "fake": "59c528dec1b58ce1198a2751d8720bfb98f5406c2e41e1efe38d0bdd294189bf", "truth": "-", "hints": ["たては「いろは」、よこは曜日。読めない札も、順番はわかる。", "い・ろ・は・に・ほ・へ、月・火・水・木・金・土。", "は・木＝3段目の4列目。道具メモの順に読む。"], "star": 0}, {"name": "資料7　ボスの見回りルート", "len": 5, "fake": "ce09bbf50fc415bf4b5b6fd398af53968b70ec6f1b1a4ed1bbce0f99500b5b57", "truth": "-", "hints": ["ボスは近道をしない。右手を壁につけたまま歩くと、どう進む？", "行き止まりにも入って、壁にそってもどってくる。そこにも部屋の札がある。", "はじめて通った順に頭文字を読む。近道だけでは文字が足りない。"], "star": 2}, {"name": "資料8　製作所新聞のなぞなぞ欄", "len": 4, "fake": "95e6b9de60085ca20d65f115614366c81263906376185a9c65c0bf7e88ec5f3a", "truth": "-", "hints": ["ボスの答えは、ぜんぶまちがい。正しい答えを考えよう。", "はぶらし・もぐら・かえる・しまうま。", "問題①は1文字目、②は2文字目、③は3文字目、④は4文字目。"], "star": 0}, {"name": "資料9　読み取り板と穴あきカード", "len": 4, "fake": "7a1822252fd3be2ece52487add53e3bbd75c572d0f4c343a255193e4b394ecde", "truth": "-", "hints": ["カードは、落ちていた向きのまま写っている。「おもて」の文字はどちら向き？", "うら返さずに回すだけ。「おもて」の文字が読める向きにすると、切りかけが左上に来る。", "左へ90度もどして重ね、穴から見える文字を左上から横書きの順に読む。"], "star": 3}], "okMsg": "記録と一致。", "oddMsg": "", "keyFake": "05aae7c91271a6fc6bec34b4c55aa62181ff23714aa80929ac8f66387dd1667f", "accept": ["e38fc90511fd5924f37701e698d6afae88fe359327870fbce146ff02a4889223", "538107412da075aa2c286ceebf8659e4b604783e1b07ff435ffabc4d8213acad", "d13fdcc9196caa820378f959775a40751ab44dbf30b294213dade0508ebd5058", "bd365e632eb95107bb313e701a2726bdc3aa2c2deea523c979bc5b2273133da8", "00ff9e94a294a7424a74584b6245c4ecd1a203f121fd9ab31cdf763a9b28a68c"], "fake": {"357edbc5cd74524df0288557399d1308bf357ed599c37afdd9d51f34ea7118b7": "ピースは、たしかにちいさなうそをついていた。だが、うそをついた者が、鍵を持ち出したとは限らない。", "b6d9e0033bbaf3674336c9a83eb07e1549e2327581322df72af9cfe9d71d0be2": "ピースは、たしかにちいさなうそをついていた。だが、うそをついた者が、鍵を持ち出したとは限らない。", "2fa959eea9f29725546383e70e664336e3dee0c2a929bb0f3d66cb135307a4ab": "カギじいは、鍵を貸した相手を忘れないように、時計を止めて眠った。答えは、その針の中に。", "5857ebc374d01cbf79b651b5c6cbec2e178d7dee3fcca21a475ee84ce63c262e": "ボスは見回りで、見たままを報告しただけだニャ。", "f2528e796bff358b53f4034b4ace0fe5e766d75ae1ddbba2d0363f0e75be8b19": "ルナは、カギじいに教わった遊びを話しただけだ。", "53e9b81c3ed616ffdcffe5daa618f6c99de23688d22335d5958d1825152a98c8": "インクの証言は、最初から最後まで正しかった。", "52ae5108230878f8344de0936f0d50f29c90cbaf87c620b2b8f72eec74b6b94f": "それは依頼状にかくれていた言葉。では、その「わたし」とはだれ？ 名前で答えよう。", "1f10d6226633c614b79ddb6661ff42184d18f98aa6cbf10e465ca1d2e0f6d96e": "その「わたし」の名前を、時計の針が知っている。"}, "confess": "最後の証言者は、依頼人", "sealedMid": "VFk/nBxh6LxntiRF6mtqranWf7XQK0dep7NWNwyPRiqBW69y3/QPUtdD7Bdwy9hucHR/tdEqRmOmslIyFIlNA6eYzV2ZkBA7tWWotxKh+iARdh3W3Erk2mQQJFcm6CYhzPriG9iXZUm9IcmldcnNbnNwebLmK0dhp7NhNwywRiq4mM13k5cPP6tvqLYXoNcQEXU73f1EJXTW0UdVZJ4SSK7/pXTt9Ax/0mz+1BHbsw1wESOtv0pKFcWRJFUw6CQvzPnnEPK5blmsIcqzcMj/bnJ1eZH7LHx9p7NtNwyYRiqHmM5hmZAQO7VprZkYqtEUEXQeF3Do5BP0syRWH+IzIMz63RDwlmtxqyTph3bn9G5zWnm43Sx8eqG9dzcMpUMyrZPke5OVHzCSSai1G6rQDxdaA9PvSS5Qz9dPUm6KCk6i86lN/PIAWdB6y9EKy7UWaRERtLlAQBXEsCRVEOgkBcz65BDxmm5YtSHKlnDI3G5zcnqs3i1OTaewVTIBjEYquJjNVZOWCTu1Xa2uEaH4BRF1ENbdSiV0z9FHVq9WiYsNHSWdEXvFsVq2OBWpaQuvF38J1t1MJXfi0UZQboo6Tbb5pFv49Ax310LKBqKvyQ/GxHm92i1Pe6GMSzcPmUMnqJjNZJOWKzu1Rqi1GKrQDxF1AdbdTiV349FGfm6KIU22+aRb+PQMdwYnxIdwydKv3tS+ezPm8hn4r/8yFImUnsrzyhDwlsO3Gvukiw5wthRwwXm92itGdKOtajcMj0wsspTwbpi2ATu0Q6KiJKrRCRtzAdrgVSBY8d17XLjuLS3Ax9EQ8ZVrdoEhy7aiebUFdBsgqL9JQhDqhyRUDDqQTqf9o0/t9Axe0mz+2C/Asw1w1rAVfi5fdKyaTzcMh0IPlZjNZJOWEj2kT66+HqrRIhF0HdDHUyJM/tFGemWjGUOH+6Rz9fQMdtB65tQS4rMMXRcdsb9JbBXFtiRUD+4jIcrW3BDxuW5ZsCHKlnDI4G5wZ3qp3C1Oa6ezaTcOkUYok5jOS5KXGDq0V6+JDqDwMRV+KtbcSiN429Vva2qfDUyb4q9y3vQMXNdD6tQS+bMPYRAkv79JaBDqhyRVLegkOsz7zRbAhm5ZoyHKrXDL3G5zUn+02CtHXKezQzsxlIVNufyvctj0DE/XQ+3RPuqzDGUXHbG6XkET6aUkVSboJynM+uUQ8YBuWZIhy7Z38dpuc1p6m+krRGShhWE3DIBGKaaT5l6TlQ07tEBpau4=", "sealedEnd": {"e38fc90511fd5924f37701e698d6afae88fe359327870fbce146ff02a4889223": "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", "538107412da075aa2c286ceebf8659e4b604783e1b07ff435ffabc4d8213acad": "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", "d13fdcc9196caa820378f959775a40751ab44dbf30b294213dade0508ebd5058": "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", "bd365e632eb95107bb313e701a2726bdc3aa2c2deea523c979bc5b2273133da8": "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", "00ff9e94a294a7424a74584b6245c4ecd1a203f121fd9ab31cdf763a9b28a68c": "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"}};
+let S = {};
+try { S = JSON.parse(localStorage.getItem(C.key) || "{}") || {}; } catch (e) { S = {}; }
+const save = () => { try { localStorage.setItem(C.key, JSON.stringify(S)); } catch (e) {} };
+const norm = s => s.trim().replace(/[\s　・]/g, "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+async function sha(s) {
+  const b = await __digest("SHA-256", new TextEncoder().encode(C.salt + s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function unseal(b64, ans) {
+  const key = new Uint8Array(await __digest("SHA-256", new TextEncoder().encode("k:" + C.salt + ans)));
+  const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0)).map((b, i) => b ^ key[i % 32]);
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+let MIDD = null, ENDD = null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hintsHTML = hs => hs.map((h, i) => `<details><summary>ヒント${i + 1}を見る</summary><p>${esc(h)}</p></details>`).join("");
+
+function render() {
+  const wrap = document.getElementById("rooms");
+  wrap.innerHTML = "";
+  C.rooms.forEach((r, i) => {
+    const w = S["r" + i];
+    const el = document.createElement("section");
+    el.className = "room";
+    let bx = "";
+    for (let k = 0; k < r.len; k++) bx += `<div class="box${k === r.star ? " key" : ""}">${w ? esc(w.word[k]) : ""}</div>`;
+    el.innerHTML = `<div class="room-h"><span>資料 ${i + 1}</span><span>${w ? "正解" : "未照合"}</span></div>
+      <h2>${esc(r.name)}</h2><div class="boxes">${bx}</div>
+      <form data-i="${i}"><input type="text" id="in${i}" autocomplete="off" placeholder="答え（${r.len}文字）" aria-label="資料${i + 1}の答え"><button type="submit">照合する</button></form>
+      <p class="msg ${w ? (w.kind === "fake" ? "ok" : "odd") : ""}" id="m${i}" role="status">${w ? esc(w.kind === "fake" ? C.okMsg : C.oddMsg) : ""}</p>
+      ${hintsHTML(r.hints)}`;
+    wrap.appendChild(el);
+  });
+  wrap.querySelectorAll("form").forEach(f => f.addEventListener("submit", onRoom));
+  document.getElementById("meter").innerHTML = C.rooms.map((_, i) => `<i class="${S["r" + i] ? "on" : ""}"></i>`).join("");
+  const solved = document.getElementById("solved");
+  solved.hidden = !MIDD;
+  solved.innerHTML = MIDD ? MIDD.solvedStory.map(p => `<p>${esc(p)}</p>`).join("") : "";
+  document.getElementById("final").hidden = !MIDD || !!ENDD;
+  document.getElementById("final-hints").innerHTML = MIDD ? hintsHTML(MIDD.finalHints) : "";
+  const end = document.getElementById("ending");
+  end.hidden = !ENDD;
+  if (ENDD) {
+    end.innerHTML = ENDD.ending.map(p => `<p>${esc(p)}</p>`).join("") +
+      `<p class="confess">${esc(C.confess)}</p>` + ENDD.ending2.map(p => `<p style="text-align:center">${esc(p)}</p>`).join("") +
+      `<p class="last">真実を語る者は、<br><em>ひとりだけとは限らない。</em></p>`;
+  }
+}
+
+async function onRoom(e) {
+  e.preventDefault();
+  const i = Number(e.target.dataset.i), r = C.rooms[i];
+  const v = norm(document.getElementById("in" + i).value), m = document.getElementById("m" + i);
+  if (!v) { m.className = "msg ng"; m.textContent = "答えを入力してください。"; return; }
+  if (v.length !== r.len) { m.className = "msg ng"; m.textContent = `答えは${r.len}文字です。`; return; }
+  const h = await sha(v);
+  if (h === r.fake) { S["r" + i] = { word: v, kind: "fake" }; save(); render(); }
+  else if (h === r.truth) { S["r" + i] = { word: v, kind: "true" }; save(); render(); }
+  else { m.className = "msg ng"; m.textContent = "記録と一致しません。資料を見直してください。"; }
+}
+document.getElementById("key-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("key-input").value), m = document.getElementById("key-msg");
+  const h = await sha(v);
+  if (h === C.keyFake) { S.key = v; MIDD = await unseal(C.sealedMid, v); save(); m.className = "msg ok"; m.textContent = "照合完了。封を開けてよい。"; render(); }
+  else if (false) {}
+  else { m.className = "msg ng"; m.textContent = "記録と一致しません。★を集める順番を確かめてください。"; }
+});
+document.getElementById("final-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("final-input").value), m = document.getElementById("final-msg");
+  const h = await sha(v);
+  if (C.sealedEnd[h]) { S.end = v; ENDD = await unseal(C.sealedEnd[h], v); save(); render(); document.getElementById("ending").scrollIntoView({ behavior: "smooth" }); }
+  else if (C.fake[h]) { m.className = "msg odd"; m.textContent = C.fake[h]; }
+  else { m.className = "msg ng"; m.textContent = "記録と一致しない。……止まった針は、何を指していた？"; }
+});
+document.getElementById("reset").addEventListener("click", () => { S = {}; MIDD = null; ENDD = null; save(); ["key-msg", "final-msg"].forEach(id => document.getElementById(id).textContent = ""); render(); });
+(async () => {
+  try { if (typeof S.key === "string") MIDD = await unseal(C.sealedMid, S.key); } catch (e) { S.key = false; }
+  try { if (typeof S.end === "string") ENDD = await unseal(C.sealedEnd[await sha(S.end)], S.end); } catch (e) { S.end = false; }
+  render();
+})();
+</script>

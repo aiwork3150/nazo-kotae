@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>名探偵キッズ こたえあわせ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 古い洋館の「事件記録システム」。一枚の暗い書類机の上に、証拠カードを縦に積み、最後に解決のゲート。単一テーマ（夜の書斎）。 */
+:root {
+  --desk: #22305e;       /* 背景：夜の書斎 */
+  --card: #fffaf0;       /* 証拠カード（紙） */
+  --ink: #1c1814;
+  --sub: #6d6458;
+  --rule: #cbbfa9;
+  --red: #ff8a3d;        /* 赤ペン */
+  --ok: #2f6b4a;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: #f5e7c2; font-family: var(--sans); font-size: 16px; line-height: 1.8; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 18px; padding-block: 36px 64px; }
+.sys { font-size: 12px; letter-spacing: .18em; color: #c9b88e; text-align: center; }
+h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(26px, 6vw, 40px); line-height: 1.4; text-align: center; margin: 10px 0 6px; text-wrap: balance; }
+h1 em { font-style: normal; color: #e3b34f; }
+.lead { text-align: center; color: #d9cba6; font-size: 14px; margin: 0 0 26px; }
+.meter { display: flex; justify-content: center; gap: 6px; margin-bottom: 26px; }
+.meter i { width: 22px; height: 6px; background: #3b4f63; display: block; }
+.meter i.on { background: #c9962e; }
+.room, .gate { background: var(--card); color: var(--ink); border-radius: 6px; padding: 18px 20px 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); border: 1px solid #d8d2c6; }
+.room-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.room-h span { font-size: 12px; color: var(--sub); letter-spacing: .1em; }
+.room h2, .gate h2 { font-family: var(--serif); font-size: 22px; margin: 2px 0 10px; }
+.boxes { display: flex; gap: 6px; margin: 8px 0 12px; flex-wrap: wrap; }
+.box { width: 46px; height: 46px; border: 2px solid var(--ink); background: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 24px; font-weight: 700; position: relative; }
+.box.key::before { content: "★"; position: absolute; top: 1px; left: 3px; font-size: 10px; }
+form { display: flex; gap: 8px; }
+input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 4px; background: #fffdf8; color: var(--ink); }
+button { font: inherit; font-weight: 700; padding: 10px 16px; border: none; border-radius: 4px; background: var(--ink); color: var(--card); cursor: pointer; white-space: nowrap; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.msg { min-height: 1.6em; margin: 8px 0 0; font-size: 14px; }
+.msg.ok { color: var(--ok); font-weight: 700; }
+.msg.ng { color: var(--red); }
+.msg.odd { color: var(--red); font-family: var(--serif); font-weight: 700; }
+details { border-top: 1px solid var(--rule); padding: 6px 0; font-size: 14px; }
+summary { cursor: pointer; color: var(--sub); }
+.gate { border-top: 6px solid var(--red); }
+.note { color: var(--sub); font-size: 14px; }
+.story p { font-family: var(--serif); margin: 0 0 10px; }
+.ending { background: #0d0b09; color: #efe6d6; border: 1px solid #4a3f35; border-radius: 6px; padding: 24px 22px; margin-top: 18px; }
+.ending p { font-family: var(--serif); margin: 0 0 14px; }
+.ending .confess { color: var(--red); font-size: 26px; letter-spacing: .3em; text-align: center; font-weight: 800; }
+.ending .last { font-size: clamp(22px, 5vw, 30px); text-align: center; font-weight: 800; margin-top: 22px; }
+.ending .last em { font-style: normal; color: var(--red); }
+.ending .confess, .ending .last em { color: #e3b34f; }
+footer { text-align: center; margin-top: 30px; font-size: 13px; color: #c9b88e; }
+.reset { background: transparent; color: #c9b88e; border: 1px solid #5b6d80; font-weight: 500; padding: 6px 12px; font-size: 13px; }
+</style>
+
+<div class="wrap">
+  <div class="sys">KIDS DETECTIVE ／ ミミズクたんていじむしょ</div>
+  <h1>名探偵キッズの<br><em>謎解きミッション</em></h1>
+  <p class="lead">こたえを いれてね。ひらがなでも カタカナでも OK！</p>
+  <div class="meter" id="meter"></div>
+  <div id="rooms"></div>
+
+  <section class="gate" id="gate">
+    <h2>★の ヒント</h2>
+    <p class="note">ミッション1から じゅんに ★の もじを あつめよう。</p>
+    <form id="key-form"><input type="text" id="key-input" autocomplete="off" placeholder="★の ことば" aria-label="★の ことば"><button type="submit">しらべる</button></form>
+    <p class="msg" id="key-msg" role="status"></p>
+    <div class="story" id="solved" hidden></div>
+  </section>
+
+  <section class="gate" id="final" hidden>
+    <h2>ほんとうの はんにん</h2>
+    <p class="note">「げんばの メモ」を よんで、はんにんを みつけよう。</p>
+    <form id="final-form"><input type="text" id="final-input" autocomplete="off" placeholder="はんにんの なまえ" aria-label="はんにんの なまえ"><button type="submit">しらべる</button></form>
+    <p class="msg" id="final-msg" role="status"></p>
+    <div id="final-hints"></div>
+  </section>
+
+  <div class="ending" id="ending" hidden></div>
+  <footer><button class="reset" id="reset" type="button">さいしょから やりなおす</button><p>© 謎解き製作所</p></footer>
+</div>
+
+<script>
+/* スマホのファイルアプリなど、暗号機能（crypto.subtle）が使えない開き方でも動くように、SHA-256 を自前で計算する */
+(function(){
+  function sha256(bytes){
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var l=bytes.length, n=((l+9+63)>>6)<<6, m=new Uint8Array(n); m.set(bytes); m[l]=0x80;
+    var bits=l*8; for(var i=0;i<8;i++){ m[n-1-i]=bits & 0xff; bits=Math.floor(bits/256); }
+    var w=new Array(64);
+    for(var o=0;o<n;o+=64){
+      for(var t=0;t<16;t++) w[t]=(m[o+t*4]<<24)|(m[o+t*4+1]<<16)|(m[o+t*4+2]<<8)|m[o+t*4+3];
+      for(t=16;t<64;t++){ var a=w[t-15], b=w[t-2];
+        var s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3), s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);
+        w[t]=(w[t-16]+s0+w[t-7]+s1)|0; }
+      var A=H[0],B=H[1],C=H[2],D=H[3],E=H[4],F=H[5],G=H[6],Hh=H[7];
+      for(t=0;t<64;t++){
+        var S1=((E>>>6)|(E<<26))^((E>>>11)|(E<<21))^((E>>>25)|(E<<7)), ch=(E&F)^(~E&G), t1=(Hh+S1+ch+K[t]+w[t])|0;
+        var S0=((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10)), mj=(A&B)^(A&C)^(B&C), t2=(S0+mj)|0;
+        Hh=G; G=F; F=E; E=(D+t1)|0; D=C; C=B; B=A; A=(t1+t2)|0; }
+      H[0]=(H[0]+A)|0; H[1]=(H[1]+B)|0; H[2]=(H[2]+C)|0; H[3]=(H[3]+D)|0; H[4]=(H[4]+E)|0; H[5]=(H[5]+F)|0; H[6]=(H[6]+G)|0; H[7]=(H[7]+Hh)|0;
+    }
+    var out=new Uint8Array(32); for(i=0;i<8;i++){ out[i*4]=H[i]>>>24; out[i*4+1]=(H[i]>>>16)&255; out[i*4+2]=(H[i]>>>8)&255; out[i*4+3]=H[i]&255; }
+    return out.buffer;
+  }
+  window.__sha256 = sha256;
+  window.__digest = function(alg, data){
+    var bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+    try {
+      if (window.crypto && window.crypto.subtle && window.isSecureContext !== false) {
+        return window.crypto.subtle.digest(alg, bytes).catch(function(){ return sha256(bytes); });
+      }
+    } catch (e) {}
+    return Promise.resolve(sha256(bytes));
+  };
+})();
+</script>
+<script>
+const C = {"key": "tantei-v1", "salt": "tantei-v1:", "rooms": [{"name": "ミッション1 たぬきの あんごう", "len": 5, "fake": "c87dfdcc5141d61cccc3e2314d5fbd18af0ebf9302a52766b3abde4043ca04e8", "truth": "-", "hints": ["えほんと おなじ「たてがき」。みぎの れつの うえから したへ よもう。", "それから「た」を ぜんぶ けしてみよう。", "よむと「あいているのはまどのかぎ」。あいているのは？"], "star": 3}, {"name": "ミッション2 こわれた あみだくじ", "len": 7, "fake": "2741aa6911a20869e33cd7c6450d44242c39fda19a00271ebd76a4bab5b82f90", "truth": "-", "hints": ["あかい てんせんの はしは こわれているので、わたらずに まっすぐ すすもう。", "くろい はしは かならず わたる。ゆびで 1本ずつ ていねいに。", "1の ばしょに つくのは「が」、2は「り」。"], "star": 2}, {"name": "ミッション3 ことばさがし", "len": 7, "fake": "f5132699638330b118e732dca8233e6729b7cc2c052f3c8fc124be2824527f1e", "truth": "-", "hints": ["ことばは よこ・たて・ななめ（みぎしたへ）。ななめの ことばが 2つ いじょう あるよ。", "みつけた ことばに せんを ひいて けしていこう。", "のこる もじは 7つ。1もじめは「こ」。"], "star": 4}, {"name": "ミッション4 ずらし あんごう", "len": 7, "fake": "f2c3175cb59bf3fc52738fd4eadd9459c9498b460118b63a44532a0dfcda3408", "truth": "-", "hints": ["あいうえお ひょうで、メモの もじから 2つ まえに もどろう。", "「す」から 2つ もどると「さ」。「く」は「か」。", "こたえは「さかな」から はじまる 7もじ。"], "star": 4}, {"name": "ミッション5 ぼうはんカメラの しゃしん", "len": 7, "fake": "f7a5b838c2a8e3e3296e2a0d4e89032f46fad5b0f35e394b521afeb52886dcc2", "truth": "-", "hints": ["みじかい はりが「〜じ」。ながい はりが さす すうじ×5が「〜ふん」。", "はくぶつかんは あさ9じから。12じの あとは 1じ、2じ……と つづくよ。", "いちばん はやいのは 9じ20ぷんの「お」。"], "star": 6}, {"name": "ミッション6 はくぶつかんの みとりず", "len": 9, "fake": "a669dac5b92cd49a2064407b54523d51a3221f1c6c905d3ddc3a872045d29eb4", "truth": "-", "hints": ["★から スタート。やじるしの むきに すうじの かずだけ すすみ、とまった マスの もじを かこう。", "すすんだ さきから つぎの やじるしへ。もどる やじるしも あるよ。", "1つめは ←3 で「す」。こたえは 9もじ。"], "star": 3}, {"name": "ミッション7 かたちを かぞえろ", "len": 6, "fake": "d964c8bd7a036c1dc9bbca9f1eda980a237138ce964ab03cbc9359a9284a08d5", "truth": "-", "hints": ["いろは きにしないで、かたちだけで かぞえよう。かぞえた ものに しるしを つけると まちがえにくい。", "ほしは 7こ、まるは 4こ。", "7・4・6・9・3・8 を ひょうで もじに すると？"], "star": 2}, {"name": "ミッション8 ちかしつの めいろ", "len": 9, "fake": "d646d2197346cdb11b78a69d781cf8f7df4bd5270dbdca5d43e228cc67edfd06", "truth": "-", "hints": ["でぐちの ほうから いりぐちへ さかのぼると みちが みつけやすいよ。", "いきどまりの もじは よけいな もじ。", "1もじめは「ほ」。こたえは 9もじ。"], "star": 5}, {"name": "ミッション9 きんこの けいさん", "len": 8, "fake": "9191538680df135b7de99057aa131230d66c4fca28da535506d95034dc8426aa", "truth": "-", "hints": ["かけざんを さきに！ 4×3−8 は 12−8 で 4。", "たしざん・ひきざんだけの ときは ひだりから じゅんに。", "こたえは 4・8・2・6・10・12・14・4。"], "star": 6}, {"name": "ミッション10 まちがいさがし", "len": 4, "fake": "2a5ea84c99485e4cdf51babaadea0c89c211f96c65ca7c8bcfc9f178235bc268", "truth": "-", "hints": ["「よる」と「あさ」の タイルを 1まいずつ くらべよう。かたちが ちがう ところと、いろが ちがう ところが あるよ。", "ちがいは 4つ。ひだりうえの タイルも あやしい……？", "ちがう タイルの もじは ひ・か・る・め。"], "star": 3}], "okMsg": "せいかい！ しょうこを ゲット！", "oddMsg": "", "keyFake": "400d3c39616025a0c6442fd427b74daec6d1e8fa7b4ecda4c94ddb34ace16854", "keyTrue": ["e4c62f933e227d3a96e965f3a3ab5e84cab3a8b489afb861932a4af93cbe3175", "7150bb4a939e2218120da753218afdaaea5138bce2600366311a8ecd7f13337b", "c867e7aff39d758ad98c39a5e1f3d49a88f11fc450c8b437126451095e8b6a95", "9076290ed4b770c04ed8839d3045ca19798f9623098d037b0ffec2d7007ec473"], "finalFake": ["1070d9c4d4dc284ee4f4096ad499cb559ed0828017525c12bc96cce452d669e5", "2d25e3902177778095205575bec886bd78e55a9620c7d8ee70ff14140dc46eaa", "516496a350ae9eed68c4e17a18efbaa5355c4d50157f4be25d10c3ae4bdb01ec", "e200f575f38c7472c2fac042a8652f350c6443e4b1dd57bbe2d934ebfbb26565", "ad96e90e51222a3216335c34ce79b8428be9188c8192a263187fa062388ddd8f", "3ce2c1063b5e796f5c09420c0647097722fb897530843ffb4570bd686a7581d8", "a4e4c216e731f88e52dac80bd8e17f8e5ba482d219b00d4097bad2b66b5f2693"], "solvedStory": ["「かがみに うつして よめ」――それが メモの よみかただ！", "さっしの「げんばの メモ」の ページを ひらこう。"], "finalHints": ["かがみもじは、かがみに うつったように 左右が はんたいに なった もじ。", "メモを かがみに うつすか、かみを うらがえして まどに かざしてみよう。", "メモには「しろくて ちいさな ひるねずきの どろぼう」と ある。とうじょうじんぶつと 5つの しょうこを 見なおそう。"], "earlyLine": "★を あつめる まえに はんにんを みぬくとは……キミは もう いちにんまえの めいたんていだ！", "ending": ["キミが「ミケ」と こたえた しゅんかん、かんちょうの へやから「ニャー」と こえが した。", "ミケの ふかふかの ベッドを のぞくと……ピカピカ ひかる「にじいろダイヤ」が！", "あいていた まどの かぎ、ガリガリの あと、こぼれた ミルク、さかなの におい、すずの ついた くびわ、まっしろな け、ほんだなの てっぺんの あしあと、うめの はなの ような もよう、くらやみで ひかる め……。", "ぜんぶ、ひかる ものが だいすきな ミケの しわざだったんだ。", "「すばらしい すいりだ！ キミは きょうから、りっぱな めいたんていだよ」――ミミズクはかせ"], "confess": "はんにんは ミケ", "ending2": ["― じけん かいけつ ―"]};
+let S = {};
+try { S = JSON.parse(localStorage.getItem(C.key) || "{}") || {}; } catch (e) { S = {}; }
+const save = () => { try { localStorage.setItem(C.key, JSON.stringify(S)); } catch (e) {} };
+const norm = s => s.trim().replace(/[\s　・]/g, "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+async function sha(s) {
+  const b = await __digest("SHA-256", new TextEncoder().encode(C.salt + s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hintsHTML = hs => hs.map((h, i) => `<details><summary>ヒント${i + 1}を みる</summary><p>${esc(h)}</p></details>`).join("");
+
+function render() {
+  const wrap = document.getElementById("rooms");
+  wrap.innerHTML = "";
+  C.rooms.forEach((r, i) => {
+    const w = S["r" + i];
+    const el = document.createElement("section");
+    el.className = "room";
+    let bx = "";
+    for (let k = 0; k < r.len; k++) bx += `<div class="box${k === r.star ? " key" : ""}">${w ? esc(w.word[k]) : ""}</div>`;
+    el.innerHTML = `<div class="room-h"><span>MISSION ${i + 1}</span><span>${w ? "クリア！" : "まだ"}</span></div>
+      <h2>${esc(r.name)}</h2><div class="boxes">${bx}</div>
+      <form data-i="${i}"><input type="text" id="in${i}" autocomplete="off" placeholder="こたえ（${r.len}もじ）" aria-label="ミッション${i + 1}のこたえ"><button type="submit">しらべる</button></form>
+      <p class="msg ${w ? (w.kind === "fake" ? "ok" : "odd") : ""}" id="m${i}" role="status">${w ? esc(w.kind === "fake" ? C.okMsg : C.oddMsg) : ""}</p>
+      ${hintsHTML(r.hints)}`;
+    wrap.appendChild(el);
+  });
+  wrap.querySelectorAll("form").forEach(f => f.addEventListener("submit", onRoom));
+  document.getElementById("meter").innerHTML = C.rooms.map((_, i) => `<i class="${S["r" + i] ? "on" : ""}"></i>`).join("");
+  const solved = document.getElementById("solved");
+  solved.hidden = !S.key;
+  solved.innerHTML = C.solvedStory.map(p => `<p>${esc(p)}</p>`).join("");
+  document.getElementById("final").hidden = !S.key || S.end;
+  document.getElementById("final-hints").innerHTML = hintsHTML(C.finalHints);
+  const end = document.getElementById("ending");
+  end.hidden = !S.end;
+  if (S.end) {
+    end.innerHTML = (S.early ? `<p>${esc(C.earlyLine)}</p>` : "") + C.ending.map(p => `<p>${esc(p)}</p>`).join("") +
+      `<p class="confess">${esc(C.confess)}</p>` + C.ending2.map(p => `<p style="text-align:center">${esc(p)}</p>`).join("") +
+      `<p class="last">ミッション<em>コンプリート！</em></p>`;
+  }
+}
+
+async function onRoom(e) {
+  e.preventDefault();
+  const i = Number(e.target.dataset.i), r = C.rooms[i];
+  const v = norm(document.getElementById("in" + i).value), m = document.getElementById("m" + i);
+  if (!v) { m.className = "msg ng"; m.textContent = "こたえを いれてね。"; return; }
+  if (v.length !== r.len) { m.className = "msg ng"; m.textContent = `こたえは ${r.len}もじ だよ。`; return; }
+  const h = await sha(v);
+  if (h === r.fake) { S["r" + i] = { word: v, kind: "fake" }; save(); render(); }
+  else if (h === r.truth) { S["r" + i] = { word: v, kind: "true" }; save(); render(); }
+  else { m.className = "msg ng"; m.textContent = "ちがうみたい。もういちど かんがえてみよう！"; }
+}
+document.getElementById("key-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("key-input").value), m = document.getElementById("key-msg");
+  const h = await sha(v);
+  if (h === C.keyFake) { S.key = true; save(); m.className = "msg ok"; m.textContent = "せいかい！ ヒントは「かがみに うつして よめ」。"; render(); }
+  else if (C.keyTrue.includes(h)) { S.key = true; S.end = true; S.early = true; save(); render(); document.getElementById("ending").scrollIntoView({ behavior: "smooth" }); }
+  else { m.className = "msg ng"; m.textContent = "ちがうみたい。★の もじを もういちど あつめよう。"; }
+});
+document.getElementById("final-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("final-input").value), m = document.getElementById("final-msg");
+  const h = await sha(v);
+  if (C.keyTrue.includes(h)) { S.end = true; save(); render(); document.getElementById("ending").scrollIntoView({ behavior: "smooth" }); }
+  else if (C.finalFake.includes(h)) { m.className = "msg odd"; m.textContent = "シャドウは「まだ なにも ぬすんでいない」と かいているぞ……？"; }
+  else { m.className = "msg ng"; m.textContent = "ちがうみたい。メモと 5つの しょうこを もういちど 見てみよう。"; }
+});
+document.getElementById("reset").addEventListener("click", () => { S = {}; save(); ["key-msg", "final-msg"].forEach(id => document.getElementById(id).textContent = ""); render(); });
+render();
+</script>
