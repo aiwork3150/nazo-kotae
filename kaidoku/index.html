@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解読不能 答え合わせ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root { --desk:#0e1228; --card:#f3e6c6; --ink:#34241a; --sub:#7a5f40; --rule:#d4bd8e; --red:#a02e24; --gold:#c49240; --ok:#2f6b4a;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Noto Serif JP","Yu Mincho",serif; --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(ellipse at top,#1e2550,var(--desk) 60%) fixed,var(--desk); color:#f3e6c6; font-family:var(--sans); font-size:16px; line-height:1.8; }
+.wrap { max-width:760px; margin:0 auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:36px 64px; }
+.sys { font-size:12px; letter-spacing:.18em; color:#e9c27a; text-align:center; }
+h1 { font-family:var(--serif); font-weight:800; font-size:clamp(30px,8vw,52px); line-height:1.3; text-align:center; margin:10px 0 0; letter-spacing:.08em; text-shadow:4px 3px 0 #6b2420; }
+.subt { text-align:center; font-family:var(--serif); color:#e9c27a; font-size:clamp(17px,4.4vw,22px); margin:0 0 6px; }
+.lead { text-align:center; color:#d9cba6; font-size:14px; margin:0 0 22px; }
+.meter { display:flex; justify-content:center; gap:6px; margin-bottom:24px; flex-wrap:wrap; }
+.meter i { width:22px; height:6px; background:#353c6c; display:block; }
+.meter i.on { background:var(--gold); }
+.room,.gate { background:var(--card); color:var(--ink); border-radius:6px; padding:18px 20px 20px; margin-bottom:18px; border:2px solid var(--gold); }
+.room.mir { border-color:#7fa8c4; background:#e8eef2; }
+.room-h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.room-h span { font-size:12px; color:var(--sub); letter-spacing:.1em; }
+.room h2,.gate h2 { font-family:var(--serif); font-size:22px; margin:2px 0 10px; }
+.boxes { display:flex; gap:6px; margin:8px 0 12px; flex-wrap:wrap; }
+.box { width:44px; height:44px; border:2px solid var(--ink); background:#fff; display:grid; place-items:center; font-family:var(--serif); font-size:23px; font-weight:700; }
+form { display:flex; gap:8px; }
+input[type=text] { flex:1; min-width:0; font:inherit; font-size:18px; padding:10px 12px; border:2px solid var(--ink); border-radius:4px; background:#fffdf8; color:var(--ink); }
+button { font:inherit; font-weight:700; padding:10px 16px; border:none; border-radius:4px; background:var(--ink); color:var(--card); cursor:pointer; white-space:nowrap; }
+button:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+.msg { min-height:1.6em; margin:8px 0 0; font-size:14px; }
+.msg.ok { color:var(--ok); font-weight:700; }
+.msg.ng { color:var(--red); }
+.msg.odd { color:var(--red); font-family:var(--serif); font-weight:700; }
+details { border-top:1px solid var(--rule); padding:6px 0; font-size:14px; }
+summary { cursor:pointer; color:var(--sub); }
+.gate { border-top:6px solid var(--gold); }
+.note { color:var(--sub); font-size:14px; }
+.story { background:#141a3a; color:#f0e3c4; border:2px solid #7fa8c4; border-radius:6px; padding:20px; margin:0 0 18px; }
+.story p { font-family:var(--serif); margin:0 0 10px; }
+.ending { background:#0a0e22; color:#f3e8cf; border:2px solid var(--gold); border-radius:6px; padding:24px 22px; margin-top:18px; }
+.ending p { font-family:var(--serif); margin:0 0 14px; }
+.ending .last { font-size:clamp(28px,8vw,44px); text-align:center; font-weight:800; color:#f2d48f; letter-spacing:.2em; margin:26px 0; }
+footer { text-align:center; margin-top:30px; font-size:13px; color:#e9c27a; }
+.reset { background:transparent; color:#c9b88e; border:1px solid #6b74a8; font-weight:500; padding:6px 12px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sys">謎解き製作所 ／ 答え合わせ</div>
+  <h1>解読不能</h1>
+  <p class="subt">― 最後の暗号 ―</p>
+  <p class="lead">カードごとの答えを照合します。答えはひらがなで（カタカナでも可）。</p>
+  <div class="meter" id="meter"></div>
+  <div id="rooms"></div>
+  <section class="gate" id="final" hidden>
+    <h2>扉の合言葉</h2>
+    <p class="note">最終問題でわかった合言葉を入力してください。</p>
+    <form id="final-form"><input type="text" id="final-input" autocomplete="off" placeholder="合言葉（ひらがな）" aria-label="扉の合言葉"><button type="submit">となえる</button></form>
+    <p class="msg" id="final-msg" role="status"></p>
+    <div id="final-hints"></div>
+  </section>
+  <div id="twist"></div>
+  <div class="ending" id="ending" hidden></div>
+  <footer><button class="reset" id="reset" type="button">記録を消して最初から</button><p>© 謎解き製作所</p></footer>
+</div>
+<script>
+/* スマホのファイルアプリなど、暗号機能（crypto.subtle）が使えない開き方でも動くように、SHA-256 を自前で計算する */
+(function(){
+  function sha256(bytes){
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var l=bytes.length, n=((l+9+63)>>6)<<6, m=new Uint8Array(n); m.set(bytes); m[l]=0x80;
+    var bits=l*8; for(var i=0;i<8;i++){ m[n-1-i]=bits & 0xff; bits=Math.floor(bits/256); }
+    var w=new Array(64);
+    for(var o=0;o<n;o+=64){
+      for(var t=0;t<16;t++) w[t]=(m[o+t*4]<<24)|(m[o+t*4+1]<<16)|(m[o+t*4+2]<<8)|m[o+t*4+3];
+      for(t=16;t<64;t++){ var a=w[t-15], b=w[t-2];
+        var s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3), s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);
+        w[t]=(w[t-16]+s0+w[t-7]+s1)|0; }
+      var A=H[0],B=H[1],C=H[2],D=H[3],E=H[4],F=H[5],G=H[6],Hh=H[7];
+      for(t=0;t<64;t++){
+        var S1=((E>>>6)|(E<<26))^((E>>>11)|(E<<21))^((E>>>25)|(E<<7)), ch=(E&F)^(~E&G), t1=(Hh+S1+ch+K[t]+w[t])|0;
+        var S0=((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10)), mj=(A&B)^(A&C)^(B&C), t2=(S0+mj)|0;
+        Hh=G; G=F; F=E; E=(D+t1)|0; D=C; C=B; B=A; A=(t1+t2)|0; }
+      H[0]=(H[0]+A)|0; H[1]=(H[1]+B)|0; H[2]=(H[2]+C)|0; H[3]=(H[3]+D)|0; H[4]=(H[4]+E)|0; H[5]=(H[5]+F)|0; H[6]=(H[6]+G)|0; H[7]=(H[7]+Hh)|0;
+    }
+    var out=new Uint8Array(32); for(i=0;i<8;i++){ out[i*4]=H[i]>>>24; out[i*4+1]=(H[i]>>>16)&255; out[i*4+2]=(H[i]>>>8)&255; out[i*4+3]=H[i]&255; }
+    return out.buffer;
+  }
+  window.__sha256 = sha256;
+  window.__digest = function(alg, data){
+    var bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+    try {
+      if (window.crypto && window.crypto.subtle && window.isSecureContext !== false) {
+        return window.crypto.subtle.digest(alg, bytes).catch(function(){ return sha256(bytes); });
+      }
+    } catch (e) {}
+    return Promise.resolve(sha256(bytes));
+  };
+})();
+</script>
+<script>
+const C = {"key": "kaidoku-v1", "salt": "kaidoku-v1:", "rooms": [{"name": "重なる言葉", "len": 4, "h": "425805081dee294638386765b73a3245b93618df8460bb414f9db7a8dd3fcb80", "hints": ["フクロウの絵は「みみずく」とも読める。扇の絵は「うちわ」とも読める。どちらの読み方なら、緑のマスで青の言葉とつながる？", "黄の言葉の終わりと、青の言葉のはじまりが同じ文字になる。フクロウ＝ふくろう、ろうそく。扇＝せんす、すいか。", "①ふ ②う ③せ ④ん。"], "ok": "B15cEjEwOFBEzbFQd43QabAiv8QgsUgUTggXRQ2j3sylGz04T1EXNSbUyjJx7bNl0kCIp0K2IHZUfHZWbsD5m8Y8WFpTKXUxVrbTehX0xwDcFOmlM9EwLTZqETVuhZGNvl5fCTEzAVBEyrFQYI3RTbAihsQgtUgXXgQpVwyj9Q7GPGxaUxp1MmG20lAV7s0G0ifvoBvUKgI2ago1b6Fa"}, {"name": "引き算の帳面", "len": 4, "h": "7efcc466cd8487b991f4d7db78a929dde4bffa6e0ea808a15607f7da0ea1108e", "hints": ["絵の名前から、引く絵の名前の文字を取りのぞく。①の左の絵は、こどもの日に食べる、笹の葉でくるんだおかし。", "ちまき−まき（薪）、かめ−め、みかん−かん、はち−は（歯）。", "ち・か・み・ち。"], "ok": "D3a+zs+Hja5J6EipQkCqK0XBz1jIl9bt1tfUAWwBP1fOFJKCk5XXzFikKqUtKZdZLsu/Ntf1d62u7qJYRkpRU7J2vOcM57zmKMUFyk8w9jsoo9w7l5dw6M/v0jtGAT9Fzhevia2s3cxhpCqmJg6PWS3IvzbS9XeBru26WEdvnA=="}, {"name": "数字のない時計", "len": 3, "h": "f10ffb1cb3d6652e71a1e1bd0348edba9e8b4cdad6273c850d766901acfb00a6", "hints": ["文字盤には数字がないけれど、いちばん上が12時の位置。", "長い針は「分」をさす。5分なら1の位置、10分なら2の位置、20分なら4の位置。", "1の位置「と」、2の位置「ん」、4の位置「ぼ」。"], "ok": "vFZO7krnMjEt+QeyBwUUYv+OAmQg+KjkD9kgHO9kffAeEy7FD4YcUE/gd9ACSHJ3nucCD0HryoYyk0McnwZ3mX00a60P7n9TM4Jmu2BnEg2dpUkHIIjK4VC4JH6MZBCiCVZN60rkBzEt5QeyGwUWbf+NJ2Qj7ajlPhg="}, {"name": "十二の部屋", "len": 3, "h": "086ba89b1e12b600b545042c4568680c43f827172974fba4011082cc70885898", "hints": ["干支の順番は、ね・うし・とら・う・たつ・み・うま・ひつじ・さる・とり・いぬ・い。いちばん上がねずみ。", "干支は時計回りにならべる。うしはねずみのとなり（右上）。", "うし＝け、たつ＝い、とり＝と。"], "ok": "mzsYDC68jI68pDmICFrshlH/2ARAiX6ybxzf7AwAE3E5Wn8ef9i2wt69dOwKP4+IIJr0eyKMPtBGYbndS2M1E1BbMkJ8tcHssd9YjW84/ekz1a9/T+4fuCR/1KlvI1YTJj4qMC6/ro68pTmLB1rtpFH/zwRBgL8="}, {"name": "枠の暗号表", "len": 5, "h": "d9b8150e67e74cdd1ce67b63449420247d5e790f1b2706b64256d8b4ac688c63", "hints": ["表の形は「行」。でも列の見出しはない。それぞれのマスの枠の線を見てみよう。", "マスの枠は、細い線・太い線・二重線・点線の4種類。メモの形の線と同じ線のマスをさがす。", "○細＝か、△太＝ぎ、□二重＝の、◇点線＝あ、◇細＝な。"], "ok": "56u8Wc8dFsUD9igOeIHjJJ9Vxi+B3lY8I5ZjC9Q2IiJMwd18gn0kk2LYam11zIQf3TLPUfjIG1YE8iEir1MeZibJnhKQH4XFANsoD1yB4xCYadcqmsFQMR+dQyjUNCEnRcUc"}, {"name": "共通の一文字", "len": 4, "h": "e6beed452853ec9ad807a87a3b776e8ab3e23874dfdf9794bd064ef0f50138a1", "hints": ["いちばん言葉がしぼりやすいのは、□の後ろが長いもの。□かてつ、□ばん、□っぽ、□くえ から考えてみよう。", "①は地下鉄・地図・力。②は鞄・傘・亀。", "③は塩・城・しっぽ、④は月・机・つばめ。①〜④を順に読むと、地下にある部屋。"], "ok": "xI9pzRlRGgtiTFMm7Zkt4UECE1wdbkfrufN/3e9ewZBnwQnmeDQLUAd6G0b31UzFJmETGmJfErCwnDTlvDvZ+AXtQYV7UHNqaSMyLZX7KaQjInE5DPw="}, {"name": "ぜんまい人形の散歩", "len": 3, "h": "c4458ec82ea9c5c2461ecd46e5585238ac8ed3f2e5e284a21ad19f4d09fbc638", "hints": ["Ｓのマスで上を向いてスタート。「右」「左」はその場で向きを変えるだけで、進まない。", "1回目の「読」は、Ｓから2つ上→右に2つ進んだマス。", "読むマスは「い」「ち」「ご」。"], "ok": "1snDek31Hh+M3YgIiFCUEMuLs5ndLVq9oDr7eewtzKd0qKJQMpQyb+7E1WqNN/Amku+K2L8MONm7a5hepkjd4heo0zIs/1N9gqbqN+8ytX+phtT71G84o9da+TyMPonFbMnDUk33Pd4="}, {"name": "全部つなげ", "len": 4, "h": "f0a1d45e55dd2538a030aa24bed69e06f374c7dc5c13c61d24777055c02fc6e9", "hints": ["番号札の「4番の3文字目」は、しりとりで4番目につながる絵の、3文字目。まずは順番を決めよう。黒い鳥は「とり」と読むと、全部はつながらない。", "黒い鳥＝からす が1番。からす→すべりだい→（赤い果物）→ごりら→らくだ→だんご。", "①か ②ら ③く ④り。"], "ok": "voYmZ8tlE5m6sZgGGsuVBLqbFnXygHRjGdoekqo1ccwd+kt/qcZD+7P9+Q91r59P0ZJcFtXGF0RVsBb9yB8xrR6GJELLZzeZuZWYBwfNkSCwmTx18a90Yx3aHpWqNXjMHOiG"}, {"name": "カギじいの日記", "len": 6, "h": "37180e722e85f1e2866eb10bed85cda5b52865c18c8ff99851d3ddb6abca6774", "hints": ["左の行の終わりと、右の切れはしの始まりが、ひとつの文としてつながる組み合わせをさがそう。", "2行目「ところが、いつもの」のあとに続くのは、ものの名前から始まる切れはし。3行目と4行目は「さがしたが」と「みると」に注目。", "1よく、2めがね、3みつからない、4おいて、5めもに、6しもうた。★を1行目から読むと？"], "ok": "Oi35enokmDRWq8vA6bkKBeHE99ZhA3XQpi3iUY6BD86bbJhRGEW3XDSzqqLs8GkIho3bogADCbKPb4BWz+Evg/tP6DIYDtVWadCp5ovNL2Gh9rm0SGQN6e9P7Dbsqk2styz7d3smkDRVvMvA+rkLJuru29FeF3XTnivcTY6AIs6ZaJhQE0W0XDSxu6LswmkLio3YuAADELKMQ0Psi5w0zplTmFMURbd0NLK3rtHbqm+V7r2AYWcD3uVv7zbsuk2tmuw="}], "mirror": [{"name": "数字のない時計", "no": 3, "len": 3, "h": "b606933324657d56c6b35ed60af682e9aab9e7c1194000ff011243803c118b5d", "hints": ["鏡に映すと、時計の文字盤は左右が反対になる。数字は反時計回りにならぶ。", "鏡の中では、5分の位置は11、10分は10、20分は8。", "11＝か、10＝え、8＝る。"]}, {"name": "十二の部屋", "no": 4, "len": 3, "h": "8f6a20ec87b0d6c3b264537df23604762b12335c542332644dcb92de73447f3b", "hints": ["鏡の中では、干支は反時計回りにならぶ。うしはねずみの左となり。", "うし＝11番目の部屋、たつ＝8番目、とり＝3番目（時計回りに数えて）。", "が・い・ど。"]}, {"name": "ぜんまい人形の散歩", "no": 7, "len": 3, "h": "d5696992c5dbc220ebe72d71a13a13b95d6cfe2905d421055aa8948cc68b6715", "hints": ["鏡に映ると、地図の左右が反対になる。命令の「右」は、元の地図では「左」に向くのと同じ。", "Ｓから2つ上→左に2つ進んだマスが、1回目の「読」。", "み・る・く。"]}], "finalHints": ["①〜⑩を順に読むと「ふちのとけいからよめ」。扉のページの、ふちの模様を見よう。", "ふちの模様は、カード5の暗号表で文字にもどせる。時計の絵のつぎから、時計回りに読む。", "時計の絵から読むと、7文字。"], "fakeH": "4771fdd7f48553b72656fd7416961a85ce6440fc9c12527c16ba074840ad9896", "trueH": "9324d56ab020310e6b3d49b071dd7592ad374536a12394f21df17f7c4160556c", "sealedTwist": "oP98ch92+S+74haKC8e6dU/MjYMU19aTcaeVe0PE/jJEPo+EkoQm7wFkqyFntLMyBMzk8RyAt4AW7JcSIea1UFlf6o3l5wGGYkPnS2/T0R1lbkkyv9fWpXqMpntAyP4zVz6OjJOGAu4ARq4pTrSzBgTNz/EcsLaBP+2VPiHmvlBae+yG8ecBkGJA3ktv/dcNb6TNknWl3eIZjvYZQISfODhcoeXxj2OMKyHNJcx7Er8Ezs7xH5q3gAHslBwh5pFQW1zsh+jnAa5iQ+VOZ97RHEmv5Kd+tfXiG539PkmEnBc4X47l8aJjjAUhzyMN17B+ZtGGkwrX1ad6j5R+W+X1G1M+jqiXsTXuAGyuKUa0szcEzu/xHJ+3gBvslxMh55xQWV/sh/bnAb9iQ+VLb/PRHEmr0Kd+tsbnFYj2GVeEnCQ4XJDl8IaiIaHgripFtLAzBM398Rywt4EV5po5IOe7UVt77Iby5wGQYkPLS2/P0R9kr+WTe7TJ4hiL8B94hJwkOFyQ6cyFoO4DTa4pebSzMgHW8vcSg7eDMuyWJCHklFBZT+yG8ecBkWJA3ktv4doaTantlH61+ugap/ApSYScFD9gk+Xxp2OMHiHPOw3Wqn5lz4aSH9H3gHqOkXtDxP4yaj6OgpOFLu4BQ64pbLSzMwLowvEcubeAM+aaOSHms1ZSUOyH1+cAgKPubYoN1Zl+ZeKGkwXX1YV6j5lxTcb+MUk1qY2ThSruAE6uKmexqSUEzeHxHKu3gzLsliQh5JRQWnbsh9/nAIxoTexLb/nRHEiv54F+tcfiG53zEn6EnCQ4XKnl8Y5jjAUhzDcN17B+Zs6GkzMHsp8D7JQ3IeecWlR87Ife4DigYkPjTFbB1Qhrr+S1dZP34hiE9hlvhJwDOFyl5fKNY48SIc0qB9iTfmbigaow19Wmeo66e0Lm+DxoPo6ulbMm7gBOrilstLMkBM328RyNt4Ay7JQyIeWWUFpW7IT55wGjYkPLS27aELHHboydPNfVr3qOuntA9P4ySD6OqJOGK+4Cfq4rZ7iOFdSv5qmp19e6ruCpESHlj1BbXOaJ0ecBpmda7UtvwNEceKjdhHqh2OIYqP0/YYScPjxGu+XxmWOMByHNKg3Wr35m24aTO9fUgH+TlX935fgmVDSuipOGEu4DQK4paLOKHQL2w/EdtnZctS838KsJacD55y9dUu0PrGJD40tv+NEfdK/kgX612OIYjfYaSYScHThcoOXwhWOPKiHOFA3Uu64I8O30BLa8qRHgqREh5KZQWXbshcznA4S1LfEgC+6Ae3Pjiq4U19e6eo2+e0Hb/jBS6uC6+OcBkWJA3ktv6dEcY6jfqHiJ9u4lhvYYQEUxk/k1qKWThQ3qGnauKXm0swLUqvuIfrX65jSb9hlKhJ8hPUGP4cWGZZgOK+wkDdaZeGLphpAR19aKeo69e0Lm/yJ4P56ikpUl7gBsqz5psp8KBM3p9zm9t4MW7JcTIeefUFtR7IfF5wGsYkPjSnnc0ApsrvKZfrXf4huG9hpKhJ8yOF2C5fCGoiGh4KQnT7SzMwD50PEcmreAPeyUFiHmllBZVOyG8eIZj2lqxU11ydEfba/kuXWe+eIbj/YYQFL7JVw4opGThAIv3L8=", "sealedEnd": "ZZA4m8K1E5CvKD8XjaZFIn16lNL9rTT7I6/5hXP9VYOeP791Mz79Ym6SnW6DZedNH3P4sN3XVfNMzPnMEdQ4/61R3HlFXeoUDLT8zC6sQiN9eYTS/bAx8Cav+aNz/leDnxG+dCk//31uk7elOc4mLxobmq6ftFVbg2xayQvENNq1UdxbQmTQFAy5/M0ApkUvfXmV0v2XNPg4r/qlc/15h6orvnQIOuBobpOTry7vJiwXG5min7Vwmi7Im64Pn1Hi/TP0FiRQnnUP8Z/NTMduTRxW+LDk11b9TM3Wyj3rMuG5VMZNRV32FA+e/M0wo185e3es0vy2P9oSqMWzdvVRg58VvnQsP/x6bpOAry7WJi82G5uwn7Vomi3fm646n1DI9hX+FidYnnYS+rPCTMVETR1e+LLV11b1SdD4yhjhMuG1VuBpRV3eFAyN+tkgrGQifXml0v2TNPktblQPsp9Ty/0w8xYnRJ52CfGfwE3FY0weXviw4ddW/0zN4MwS/zLhvVHcakVc/xQPnfzNOKZEAXtHg9L+uDT4DK/5knP9VYOeML50Pj//dG6TlK8tzCYuHx2/lpiOXJou5puuA59QyP0z8hYnQJ51HvGe+knfUksRT/iw19dW7kzN3swQ/TLhjVHcZkVd1hQMhfzNEaZEDX15vdL9vjT4K6/5sHP+QoOfKr53JT/9eq8+P25Mx2FNHUv4s9PXV/VMzeDMEv8y4ZxR3XRAVfQUDLz8zCGtYg12UrbVxLk/+hKv+KBz/XKDnxS/dQA+/VFukpJug2XnTRxT+LPS11bhTM38zBDwMuGlUdx+RV3THw2X/M0EpkQBdlK20v61NPs8r/mIc/1Vg582vnUkP/94bpOIry7JJi4fG5m+n7VAmi7im64Pn1Ph/TP2Ez1knnYJ8Z7TScxOSSph+LDk11X6TM3zzBL1MuG0Ud13RFzbFQ20/M0RpkQ7fXmQ0vy1NPsgr/m4ePt7iKQZvnQqNNdabpCery7vJi8RG5qbn7Zcmi7km64/mlH9/TDSFid2nnUe8Z7sTMRJTR51OR1cFjT7BK/6gXP9SYOfNr50CT/9dmiijq8u0iIrORuZvZ+1WJou2ZuuDZ9Q5v0z9hIKTZ52LvGe00zFR4yy2DnS/p80+wGv+bdz/VWDnj6+dD4//3Ruk5OvL8QhFRQejJSftXmaLt+brjifUM/4KMoQKWuedibxntdMx1ZNH1/4s/7XVfFMze3MEeEy4ZhR3G1FXv4UDZD8zSWmRAJ9eYzS/Zw/3gyv+atz/U6DnyG+dAg00Xluk7CuL9AnLgvaRh1cFrsY3DhaFbBeMuKRUdxsRV7xFAy4/M0rpkUsvNQ7ExlasxDBK0oNqlyKQvwyyNVOcPMfKrH8zSKtZhN6RYfX9bQ0+S+k34x41nyEpj+1dhv8n3cYMvnQL6B7In15tdfmozL2GK/4r3XSXUD8MsjX+6E="};
+let S = {};
+try { S = JSON.parse(localStorage.getItem(C.key) || "{}") || {}; } catch (e) { S = {}; }
+const save = () => { try { localStorage.setItem(C.key, JSON.stringify(S)); } catch (e) {} };
+const norm = s => s.trim().replace(/[\s　・]/g, "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+async function sha(s) { const b = await __digest("SHA-256", new TextEncoder().encode(C.salt + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+async function unseal(b64, ans) {
+  const key = new Uint8Array(await __digest("SHA-256", new TextEncoder().encode("k:" + C.salt + ans)));
+  const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0)).map((b, i) => b ^ key[i % 32]);
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hintsHTML = hs => hs.map((h, i) => `<details><summary>ヒント${i + 1}を見る</summary><p>${esc(h)}</p></details>`).join("");
+let OKM = {}, TW = null, EN = null;
+
+function roomHTML(r, id, label, done, msg, cls) {
+  let bx = ""; for (let k = 0; k < r.len; k++) bx += `<div class="box">${done ? esc(done[k]) : ""}</div>`;
+  return `<section class="room ${cls}"><div class="room-h"><span>${label}</span><span>${done ? "正解" : "未照合"}</span></div>
+    <h2>${esc(r.name)}</h2><div class="boxes">${bx}</div>
+    <form data-id="${id}"><input type="text" id="in-${id}" autocomplete="off" placeholder="答え（${r.len}文字）" aria-label="${label}の答え"><button type="submit">照合する</button></form>
+    <p class="msg ${done ? "ok" : ""}" id="m-${id}" role="status">${done ? esc(msg || "正解！") : ""}</p>${hintsHTML(r.hints)}</section>`;
+}
+function render() {
+  const all = C.rooms.every((_, i) => S["r" + i]);
+  document.getElementById("rooms").innerHTML = C.rooms.map((r, i) => roomHTML(r, "r" + i, `暗号カード ${i + 1}`, S["r" + i], OKM["r" + i], "")).join("");
+  document.getElementById("meter").innerHTML = C.rooms.map((_, i) => `<i class="${S["r" + i] ? "on" : ""}"></i>`).join("");
+  document.getElementById("final").hidden = !all || !!EN;
+  document.getElementById("final-hints").innerHTML = TW ? hintsHTML(TW.hints) : hintsHTML(C.finalHints);
+  const tw = document.getElementById("twist");
+  tw.innerHTML = TW && !EN ? `<div class="story">${TW.story.map(p => `<p>${esc(p)}</p>`).join("")}</div>` +
+    C.mirror.map((r, j) => roomHTML(r, "m" + j, `鏡の世界で解き直す　カード ${r.no}`, S["m" + j], "鏡の中の答えが見えた！", "mir")).join("") : "";
+  if (TW && !EN) document.getElementById("final").after(tw);
+  const end = document.getElementById("ending");
+  end.hidden = !EN;
+  if (EN) end.innerHTML = EN.ending.map(p => `<p>${esc(p)}</p>`).join("") + `<p class="last">${esc(EN.last)}</p>` + EN.ending2.map(p => `<p style="text-align:center">${esc(p)}</p>`).join("");
+  document.querySelectorAll("form[data-id]").forEach(f => f.addEventListener("submit", onRoom));
+}
+async function onRoom(e) {
+  e.preventDefault();
+  const id = e.target.dataset.id, r = id[0] === "r" ? C.rooms[+id.slice(1)] : C.mirror[+id.slice(1)];
+  const v = norm(document.getElementById("in-" + id).value), m = document.getElementById("m-" + id);
+  if (!v) { m.className = "msg ng"; m.textContent = "答えを入力してください。"; return; }
+  if (v.length !== r.len) { m.className = "msg ng"; m.textContent = `答えは${r.len}文字です。`; return; }
+  if (await sha(v) === r.h) { S[id] = v; if (r.ok) OKM[id] = await unseal(r.ok, v); save(); render(); }
+  else { m.className = "msg ng"; m.textContent = "ちがうようです。カードを見直してみよう。"; }
+}
+document.getElementById("final-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = norm(document.getElementById("final-input").value), m = document.getElementById("final-msg");
+  const hv = await sha(v);
+  if (hv === C.trueH) { S.end = v; EN = await unseal(C.sealedEnd, v); save(); render(); document.getElementById("ending").scrollIntoView({ behavior: "smooth" }); }
+  else if (hv === C.fakeH) { S.tw = v; TW = await unseal(C.sealedTwist, v); save(); m.className = "msg odd"; m.textContent = "……扉は開かない。"; render(); }
+  else { m.className = "msg ng"; m.textContent = "ちがうようです。最終問題の①〜⑩を読みなおしてみよう。"; }
+});
+document.getElementById("reset").addEventListener("click", () => { S = {}; OKM = {}; TW = null; EN = null; save(); document.getElementById("final-msg").textContent = ""; render(); });
+(async () => {
+  for (const [i, r] of C.rooms.entries()) { const v = S["r" + i]; if (typeof v === "string") { try { OKM["r" + i] = await unseal(r.ok, v); } catch (e) {} } }
+  try { if (typeof S.tw === "string") TW = await unseal(C.sealedTwist, S.tw); } catch (e) {}
+  try { if (typeof S.end === "string") EN = await unseal(C.sealedEnd, S.end); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
